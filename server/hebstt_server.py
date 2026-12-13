@@ -31,6 +31,11 @@ DEFAULT_LEXICON = os.environ.get("STT_LEXICON", "").strip()
 # VAD (silence removal) is ON by default. Measured on real short voice commands:
 # switching it off gives 0 empty results but invented words on 7 of 9 clips.
 USE_VAD = os.environ.get("STT_VAD_FILTER", "1").strip().lower() not in ("0", "false", "no", "")
+# Optional: STT_TEMPERATURE=0 disables faster-whisper's temperature fallback. Measured 2026-12-13: on degraded
+# telephone audio the default fallback made the same file give different texts (one invented); with 0 none of
+# 150 clips was unstable (see BENCHMARKS.md section 2). Empty = faster-whisper default.
+_TEMP_ENV = os.environ.get("STT_TEMPERATURE", "").strip()
+TEMPERATURE_KW = {"temperature": float(_TEMP_ENV)} if _TEMP_ENV != "" else {}
 BEAM_SIZE = int(os.environ.get("STT_BEAM_SIZE", "5"))
 # CTranslate2 `num_workers` does NOT duplicate the weights in VRAM (measured: same load delta for
 # 1, 2 and 4); only CONCURRENT inference costs extra VRAM (activation / beam-search buffers).
@@ -192,6 +197,7 @@ def transcribe():
                 vad_filter=USE_VAD,
                 condition_on_previous_text=True,
                 initial_prompt=lexicon or None,
+                **TEMPERATURE_KW,
             )
             segments_iter = list(segments_iter)  # force the inference HERE, inside the try
         except Exception as exc:  # noqa: BLE001

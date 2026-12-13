@@ -44,6 +44,7 @@ Answer (abridged): `{"text": "...", "segments": [...], "rtf": 0.03, "confidence"
 | `STT_MODEL_PATH` | `$HEBSTT_HOME/models/whisper-large-v3-turbo-ct2` | Folder of the CTranslate2 model. |
 | `STT_NUM_WORKERS` | `2` | CTranslate2 replicas and gunicorn threads. Does not duplicate weights; concurrent inference costs VRAM. |
 | `STT_VAD_FILTER` | `1` | Voice-activity filter. Keep it on for short commands (see below). |
+| `STT_TEMPERATURE` | (empty) | `0` = deterministic decoding (no temperature fallback). More stable on degraded telephone audio; see BENCHMARKS.md section 2. |
 | `STT_BEAM_SIZE` | `5` | Beam size. |
 | `STT_LEXICON` | empty | Default `initial_prompt` (domain words). |
 | `STT_MAX_UPLOAD_MB` | `50` | Upload limit. |
