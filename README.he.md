@@ -46,11 +46,7 @@
 
 ## 4. לשכור מכונה ב-Vast
 
-> **גילוי נאות**: הקישור הבא הוא **קישור הפניה** (קישור הטבה) של מי שפרסם את המדריך.
-> אם תירשמו דרכו, המפרסם עשוי לקבל אחוז מההוצאות שלכם באתר, ולא תשלמו יותר בגללו.
-> אפשר גם להירשם ישירות באתר הראשי בלי הקישור.
->
-> קישור ההפניה: **[יושם כאן על ידי המפרסם – שדה ריק בכוונה]**
+נרשמים באתר: https://vast.ai
 
 ### א. התקנת כלי שורת הפקודה של Vast
 
@@ -114,7 +110,7 @@ ssh -p PORT root@HOST
 
 ```bash
 apt-get update && apt-get install -y python3 python3-venv python3-pip git curl openssl
-git clone URL_OF_THIS_REPOSITORY hebstt-src
+git clone https://github.com/showf68/hebstt hebstt-src
 cd hebstt-src
 nvidia-smi
 bash deploy/install.sh

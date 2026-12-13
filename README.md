@@ -18,7 +18,7 @@ and load-test tools.
 ## Quick start (on a machine with an NVIDIA GPU, driver installed)
 
 ```bash
-git clone <this repository> hebstt-src && cd hebstt-src
+git clone https://github.com/showf68/hebstt hebstt-src && cd hebstt-src
 bash deploy/install.sh                      # venv + dependencies + official model (~1.6 GB)
 export STT_AUTH_TOKEN="$(openssl rand -hex 32)"
 bash deploy/run_server.sh                   # listens on 127.0.0.1:8000

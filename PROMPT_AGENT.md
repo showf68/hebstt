@@ -17,7 +17,7 @@ You are my DevOps assistant. Goal: set up a self-hosted Hebrew speech-to-text se
 rented Vast.ai GPU using the open-source HebSTT repository, at the LOWEST cost that still
 handles my workload, then report. Work step by step and show me each result.
 
-REPOSITORY: <PASTE THE GIT URL OF HEBSTT HERE>. Read README.md, BENCHMARKS.md and
+REPOSITORY: https://github.com/showf68/hebstt. Read README.md, BENCHMARKS.md and
 deploy/*.sh first. The model is the official ivrit-ai/whisper-large-v3-turbo-ct2 (Apache-2.0),
 downloaded from Hugging Face by deploy/install.sh. Do not use any other model unless I say so.
 
