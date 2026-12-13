@@ -4,94 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HebSTT · תמלול עברית על כרטיס מסך משלכם</title>
-<meta name="description" content="שירות תמלול עברית בקוד פתוח, להתקנה על כרטיס מסך מושכר. מודל ivrit-ai הרשמי, מדריך בעברית, מחירים ויכולת שנמדדו.">
+<meta name="description" content="שירות תמלול עברית בקוד פתוח, על כרטיס מסך מושכר. לחיצה אחת ב-Vast, המודל הרשמי של ivrit.ai, מחירים ויכולת שנמדדו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:#0b1f3a;--navy2:#12294a;--ink:#1c2533;--muted:#5b6678;--gold:#c9a24b;--gold2:#e2c27a;--paper:#f7f5f0;--line:#e4dfd3}
+  :root{
+    --navy:#0b1f3a; --navy-2:#132b4f; --ink:#1b2432; --muted:#566173;
+    --gold:#c9a24b; --gold-soft:#f6eedb; --paper:#f8f6f1; --card:#ffffff; --line:#e6e0d3;
+    --t-title:1.75rem; --t-body:1.0625rem; --t-small:0.875rem;
+    --r:16px; --shadow:0 1px 2px rgba(11,31,58,.05),0 8px 28px rgba(11,31,58,.07);
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Hebrew",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
-  a{color:var(--navy);text-decoration-color:var(--gold);text-underline-offset:3px}
-  .hero{background:var(--navy);color:#fff;padding:0 0 48px}
-  .hero img{display:block;width:100%;max-width:1200px;margin:0 auto}
-  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
-  .lead{font-size:1.25rem;color:#dfe5ee;margin:18px 0 26px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:600;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .btn.gold{background:var(--gold);color:var(--navy)}
-  .btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
-  section{padding:46px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:1.55rem;color:var(--navy);margin:0 0 6px}
-  h2 small{display:block;font-size:.95rem;color:var(--muted);font-weight:400;margin-top:2px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px}
-  .card .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:700;margin-bottom:8px}
-  .card h3{margin:0 0 6px;font-size:1.1rem;color:var(--navy)}
-  .card p{margin:0 0 10px;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
-  th{background:var(--navy2);color:#fff;font-weight:600}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Rubik,"Noto Sans Hebrew",system-ui,sans-serif;font-size:var(--t-body);color:var(--ink);background:var(--paper);line-height:1.7}
+  a{color:var(--navy);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+  a:hover{color:var(--navy-2)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .num,.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+  /* opening */
+  .hero{background:radial-gradient(1200px 500px at 50% 0%,#17345f 0%,var(--navy) 62%);color:#fff;padding:0 0 72px;text-align:center}
+  .hero img{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+  .hero h1{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.05;margin:6px auto 18px;max-width:16ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.intro{color:#d9e1ec;max-width:46ch;margin:0 auto 30px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--navy);box-shadow:0 10px 30px rgba(201,162,75,.28);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,75,.38);color:var(--navy)}
+  .btn:active{transform:translateY(0)}
+  .hero .alt{margin-top:18px;font-size:var(--t-small);color:#b9c4d4}
+  .hero .alt a{color:#fff}
+  .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:34px;font-size:var(--t-small);color:#c8d2e0}
+  .proof b{color:#fff;font-weight:500}
+
+  /* sections */
+  section{padding:64px 0}
+  section+section{border-top:1px solid var(--line)}
+  h2{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:var(--t-title);color:var(--navy);margin:0 0 6px;line-height:1.25}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:65ch}
+
+  /* one click */
+  .oneclick{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+  .step{position:relative;padding-top:52px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:0;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600}
+  .step h3{font-size:var(--t-body);font-weight:700;margin:0 0 4px;color:var(--navy)}
+  .step p{margin:0;color:var(--muted)}
+  .oneclick .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:22px}
+  .oneclick .foot p{margin:0;color:var(--muted);font-size:var(--t-small)}
+  .oneclick .foot a{font-weight:700}
+
+  /* prices */
+  .tbl{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;min-width:620px}
+  th,td{padding:15px 18px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--navy);color:#fff;font-weight:500}
   tr:last-child td{border-bottom:0}
-  td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
-  tr.best td{background:#fbf6e8}
-  .tag{display:inline-block;background:var(--gold);color:var(--navy);border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:700;margin-inline-start:6px}
-  .note{color:var(--muted);font-size:.92rem;margin-top:10px}
-  ul.facts{padding-inline-start:20px;margin:16px 0 0}
-  ul.facts li{margin:6px 0}
-  code{direction:ltr;unicode-bidi:embed;background:#efeadf;padding:1px 6px;border-radius:5px;font-size:.92em}
-  footer{padding:30px 0 50px;color:var(--muted);font-size:.9rem}
+  tr.best td{background:var(--gold-soft)}
+  td.big{font-weight:700;color:var(--navy)}
+  .tag{display:inline-block;background:var(--navy);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:var(--t-small);font-weight:500;margin-inline-start:8px}
+  .note{color:var(--muted);font-size:var(--t-small);margin:14px 0 0;max-width:80ch}
+
+  /* three ways */
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .way{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .way:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .way h3{font-size:var(--t-body);font-weight:700;color:var(--navy);margin:0 0 6px}
+  .way p{margin:0 0 16px;color:var(--muted);flex:1}
+  .way a{font-weight:500}
+
+  /* api */
+  .api{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
+  pre{direction:ltr;text-align:left;margin:0;background:var(--navy);color:#e8edf5;border-radius:var(--r);padding:20px 22px;overflow-x:auto;font-size:var(--t-small);line-height:1.7}
+  pre .k{color:var(--gold)}
+  code{direction:ltr;unicode-bidi:isolate;background:#efe9dc;padding:1px 7px;border-radius:6px;font-size:var(--t-small)}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
+  ul.clean li:last-child{border-bottom:0}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px}
+  .facts div{padding-inline-start:16px;border-inline-start:3px solid var(--gold)}
+  .facts b{color:var(--navy)}
+
+  footer{background:var(--navy);color:#b9c4d4;padding:36px 0 44px;font-size:var(--t-small)}
+  footer a{color:#fff}
+
+  @media (max-width:820px){
+    .oneclick,.ways,.api,.facts{grid-template-columns:1fr}
+    .oneclick{padding:24px}
+    section{padding:48px 0}
+  }
+  @media (max-width:560px){
+    table{min-width:0}
+    th,td{padding:12px 10px;white-space:normal}
+    th:nth-child(5),td:nth-child(5){display:none}
+    .tag{display:block;width:max-content;margin:4px 0 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="hero">
-  <img src="banner.jpg" alt="HebSTT - Hebrew speech-to-text on your own GPU">
+  <img src="banner.jpg" alt="" width="1600" height="500">
   <div class="wrap">
-    <p class="lead">שירות שמקבל קובץ שמע בעברית ומחזיר טקסט, על כרטיס מסך שאתם שוכרים. קוד פתוח, המודל הרשמי של ivrit.ai, ומדריך מלא בעברית.</p>
-    <div class="cta">
-      <a class="btn gold" href="https://github.com/showf68/hebstt/blob/main/README.he.md">המדריך המלא בעברית</a>
-      <a class="btn ghost" href="https://cloud.vast.ai/?ref_id=622795&creator_id=622795&name=HebSTT%20-%20Hebrew%20speech-to-text%20(ivrit-ai%20turbo)">התקנה בלחיצה אחת ב-Vast</a>
-      <a class="btn ghost" href="https://github.com/showf68/hebstt">הקוד ב-GitHub</a>
+    <h1>תמלול עברית על <em>כרטיס מסך משלכם</em></h1>
+    <p class="intro">שולחים קובץ שמע, מקבלים טקסט. קוד פתוח, המודל הרשמי של ivrit.ai, מחיר קבוע לשעה במקום תשלום לפי דקה.</p>
+    <a class="btn" href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">הפעלה בלחיצה אחת</a>
+    <p class="alt">או <a href="https://github.com/showf68/hebstt/blob/main/README.he.md">המדריך המלא בעברית</a> · <a href="https://github.com/showf68/hebstt">הקוד</a></p>
+    <div class="proof">
+      <span>מ-<b class="num">$0.067</b> לשעה, <b class="num">~$49</b> לחודש</span>
+      <span><b class="num">~100</b> פקודות קוליות בדקה</span>
+      <span>מילה אחת ב-<b class="num">0.55</b> שניות</span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section>
-    <h2>שלוש דרכים להתקין<small>בחרו את מה שנוח לכם</small></h2>
-    <div class="grid">
-      <div class="card"><span class="n">1</span><h3>לחיצה אחת ב-Vast</h3><p>תבנית מוכנה: שוכרים מכונה, והשירות מותקן ועולה לבד. המפתח הסודי נשמר בקובץ במכונה.</p><a href="https://cloud.vast.ai/?ref_id=622795&creator_id=622795&name=HebSTT%20-%20Hebrew%20speech-to-text%20(ivrit-ai%20turbo)">לתבנית</a></div>
-      <div class="card"><span class="n">2</span><h3>צעד אחר צעד</h3><p>מדריך בעברית למי שלא שכר אף פעם כרטיס מסך: שכירה, התקנה, בדיקה, אבטחה וכיבוי.</p><a href="https://github.com/showf68/hebstt/blob/main/README.he.md">למדריך</a></div>
-      <div class="card"><span class="n">3</span><h3>סוכן בינה מלאכותית</h3><p>מדביקים הנחיה מוכנה לסוכן, והוא מוצא את ההצעה הזולה ביותר, מתקין, בודק ומחשב את הגודל הנכון.</p><a href="https://github.com/showf68/hebstt/blob/main/PROMPT_AGENT.md">להנחיה</a></div>
+  <section id="oneclick">
+    <h2>לחיצה אחת, ובלי להתקין כלום</h2>
+    <p class="sub">התבנית ב-Vast משתמשת בתמונה מוכנה שכבר כוללת את הקוד ואת המודל. המכונה רק טוענת אותה, והשירות עולה לבד.</p>
+    <div class="oneclick">
+      <div class="step"><h3>פותחים את התבנית</h3><p>נכנסים ל-Vast (או נרשמים) דרך הכפתור למעלה.</p></div>
+      <div class="step"><h3>בוחרים כרטיס</h3><p>RTX 3060 מספיק. לוחצים על שכירה.</p></div>
+      <div class="step"><h3>השירות עובד</h3><p>המפתח הסודי בקובץ <code>/root/STT_AUTH_TOKEN.txt</code>, והשירות מאזין בפתחה <code>8000</code>.</p></div>
+      <div class="foot">
+        <p>בסוף השימוש מוחקים את המכונה, ומפסיקים לשלם.</p>
+        <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">לתבנית ב-Vast</a>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>כמה כל כרטיס מחזיק, ובכמה<small>נמדד ב-13 בדצמבר 2026 · פקודות קוליות של 3 עד 7 שניות · 95% מהתשובות בפחות מ-3 שניות</small></h2>
-    <table>
-      <thead><tr><th>כרטיס</th><th>מחיר לשעה</th><th>פקודות בדקה</th><th>עלות ל-1000 פקודות</th></tr></thead>
-      <tbody>
-        <tr class="best"><td>RTX 3060 <span class="tag">הכי משתלם</span></td><td class="num">$0.067</td><td class="num">~100</td><td class="num">$0.011</td></tr>
-        <tr><td>RTX 3090</td><td class="num">$0.196</td><td class="num">~225</td><td class="num">$0.015</td></tr>
-        <tr><td>RTX 4090</td><td class="num">$0.348</td><td class="num">~240</td><td class="num">$0.024</td></tr>
-      </tbody>
-    </table>
-    <p class="note">מכונה אחת לכל סוג, יום אחד של מדידה, קטעי דיבור ציבוריים. כרטיס 4090 משתלם רק להקלטות ארוכות. הפרטים והשיטה: <a href="https://github.com/showf68/hebstt/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>.</p>
+  <section id="prices">
+    <h2>כמה זה עולה, וכמה זה מחזיק</h2>
+    <p class="sub">נמדד ב-13 בדצמבר 2026. פקודות קוליות של 3 עד 7 שניות, 95% מהתשובות בפחות מ-3 שניות.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>כרטיס</th><th>לשעה</th><th>לחודש, פועל כל הזמן</th><th>פקודות בדקה</th><th>עלות ל-1000 פקודות</th></tr></thead>
+        <tbody>
+          <tr class="best"><td class="big">RTX 3060 <span class="tag">הכי משתלם</span></td><td class="num">$0.067</td><td class="num big">~$49</td><td class="num">~100</td><td class="num">$0.011</td></tr>
+          <tr><td class="big">RTX 3090</td><td class="num">$0.196</td><td class="num big">~$143</td><td class="num">~225</td><td class="num">$0.015</td></tr>
+          <tr><td class="big">RTX 4090</td><td class="num">$0.348</td><td class="num big">~$254</td><td class="num">~240</td><td class="num">$0.024</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">חודש = 730 שעות, לפי המחיר ששולם ביום המדידה. המחירים ב-Vast משתנים כל הזמן, ומכונה שמכבים כשלא צריך עולה פחות. כרטיס 4090 משתלם רק להקלטות ארוכות. השיטה והמספרים הגולמיים: <a href="https://github.com/showf68/hebstt/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>.</p>
   </section>
 
-  <section>
+  <section id="ways">
+    <h2>שלוש דרכים להתקין</h2>
+    <p class="sub">בחרו את מה שנוח לכם.</p>
+    <div class="ways">
+      <div class="way"><h3>לחיצה אחת ב-Vast</h3><p>התמונה המוכנה: אין מה להוריד ואין מה להתקין.</p><a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">לתבנית</a></div>
+      <div class="way"><h3>צעד אחר צעד</h3><p>מדריך בעברית למי שלא שכר אף פעם כרטיס מסך: שכירה, התקנה, בדיקה, אבטחה וכיבוי. עובד על כל מחשב עם כרטיס של אנבידיה.</p><a href="https://github.com/showf68/hebstt/blob/main/README.he.md">למדריך</a></div>
+      <div class="way"><h3>סוכן בינה מלאכותית</h3><p>מדביקים הנחיה מוכנה, והסוכן מוצא את ההצעה הזולה, מתקין, בודק ומחשב את הגודל הנכון לפי התקציב שאישרתם.</p><a href="https://github.com/showf68/hebstt/blob/main/PROMPT_AGENT.md">להנחיה</a></div>
+    </div>
+  </section>
+
+  <section id="api">
+    <h2>איך שולחים קובץ</h2>
+    <p class="sub">בקשה אחת, ותשובה עם הטקסט, החלקים וציון ביטחון.</p>
+    <div class="api">
+      <ul class="clean">
+        <li><code>POST /transcribe</code> עם השדה <code>audio</code>, והמפתח בכותרת <code>Authorization</code>.</li>
+        <li>שדה רשות <code>initial_prompt</code>: מילים מהתחום שלכם.</li>
+        <li><code>GET /health</code> לא נוגע בכרטיס: בודקים עם תמלול אמיתי.</li>
+      </ul>
+<pre><span class="k">curl</span> -H "Authorization: Bearer $TOKEN" \
+     -F audio=@sample.wav \
+     http://IP:PORT/transcribe
+
+{"text": "שלום, מה שלומך?",
+ "rtf": 0.03,
+ "confidence": {"avg_logprob_mean": -0.12}}</pre>
+    </div>
+  </section>
+
+  <section id="facts">
     <h2>מה חשוב לדעת</h2>
-    <ul class="facts">
-      <li><strong>המודל:</strong> <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2">ivrit-ai/whisper-large-v3-turbo-ct2</a>, רישיון Apache-2.0. הוא לא משתנה כאן ולא מופץ מחדש.</li>
-      <li><strong>אבטחה:</strong> השירות מסרב לעלות לרשת בלי מפתח סודי.</li>
-      <li><strong>יציבות:</strong> בדיקת כרטיס אמיתית והפעלה מחדש אוטומטית כשהכרטיס נתקע, שמירה על זיכרון הכרטיס, וכלי בדיקת עומס.</li>
-      <li><strong>ציוני ביטחון</strong> בכל תשובה, כדי להחליט בעצמכם מה לעשות כשהתוצאה חשודה.</li>
-      <li><strong>מה הוא לא עושה:</strong> לא מתרגם, לא מזהה שפה, ולא מתאים לאידיש.</li>
-    </ul>
+    <p class="sub">בלי הבטחות: רק מה שנבדק.</p>
+    <div class="facts">
+      <div><b>המודל.</b> <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2">ivrit-ai/whisper-large-v3-turbo-ct2</a>, רישיון Apache-2.0, ללא שינוי.</div>
+      <div><b>אבטחה.</b> השירות מסרב לעלות לרשת בלי מפתח סודי, ובלי מפתח הבקשה נדחית.</div>
+      <div><b>יציבות.</b> הפעלה מחדש אוטומטית כשהכרטיס נתקע, ושמירה על זיכרון הכרטיס.</div>
+      <div><b>פרטיות.</b> השמע עובר רק למכונה ששכרתם.</div>
+      <div><b>נבדק מקצה לקצה</b> על מכונה חדשה ב-13 בדצמבר 2026: מילה אחת ב-<span class="num">0.55</span> שניות, משפט ב-<span class="num">0.39</span>.</div>
+      <div><b>מה הוא לא עושה.</b> לא מתרגם, לא מזהה שפה, ולא מתאים לאידיש.</div>
+    </div>
   </section>
 </main>
 
-<footer class="wrap">
-  HebSTT · קוד פתוח ברישיון Apache-2.0 · <a href="https://github.com/showf68/hebstt">github.com/showf68/hebstt</a><br>
-  הקישורים ל-Vast כוללים קוד הפניה: אם תירשמו דרכם, מי שפרסם את הפרויקט מקבל זיכוי קטן מ-Vast, בלי שתשלמו יותר.
+<footer>
+  <div class="wrap">
+    HebSTT · קוד פתוח ברישיון Apache-2.0 · <a href="https://github.com/showf68/hebstt">github.com/showf68/hebstt</a><br>
+    הקישורים ל-Vast כוללים קוד הפניה: אם תירשמו דרכם, מי שפרסם את הפרויקט מקבל זיכוי קטן מ-Vast, בלי שתשלמו יותר. אפשר גם להיכנס ישירות לאתר של Vast.
+  </div>
 </footer>
 </body>
 </html>

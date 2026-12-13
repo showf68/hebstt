@@ -5,7 +5,8 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-0b1f3a"></a>
   <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2"><img alt="Model: ivrit-ai turbo" src="https://img.shields.io/badge/model-ivrit--ai%20turbo-c9a24b"></a>
-  <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min at $0.067/h" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20%240.067%2Fh-12294a"></a>
+  <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min, $0.067/h, ~$49/month" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20~%2449%2Fmonth-12294a"></a>
+  <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt"><img alt="Ready-made image" src="https://img.shields.io/badge/docker-ghcr.io%2Fshowf68%2Fhebstt-c9a24b"></a>
   <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/%D7%9E%D7%93%D7%A8%D7%99%D7%9A-%D7%91%D7%A2%D7%91%D7%A8%D7%99%D7%AA-c9a24b"></a>
 </p>
 
@@ -14,7 +15,7 @@ Open-source HTTP service around the official <a href="https://huggingface.co/ivr
 
 <p align="center">
   <a href="README.he.md"><b>📖 מדריך מלא בעברית</b></a> ·
-  <a href="https://cloud.vast.ai/?ref_id=622795&creator_id=622795&name=HebSTT%20-%20Hebrew%20speech-to-text%20(ivrit-ai%20turbo)"><b>🚀 One-click on Vast.ai</b></a> ·
+  <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635"><b>🚀 One-click on Vast.ai</b></a> ·
   <a href="PROMPT_AGENT.md"><b>🤖 Let an AI agent install it</b></a> ·
   <a href="BENCHMARKS.md"><b>📊 Measured capacity</b></a> ·
   <a href="https://huggingface.co/spaces/showf/hebstt"><b>🤗 Hugging Face page</b></a>
@@ -34,13 +35,14 @@ Not included: translation, language detection (Hebrew is forced), Yiddish.
 
 Voice commands of 3 to 7 s, 95 % of answers under 3 s, one rented Vast.ai machine per GPU type:
 
-| GPU | Price paid per hour | Commands per minute | Cost per 1000 commands |
-|---|---|---|---|
-| **RTX 3060** ⭐ cheapest per command | $0.067 | ~100 | $0.011 |
-| RTX 3090 | $0.196 | ~225 | $0.015 |
-| RTX 4090 | $0.348 | ~240 | $0.024 |
+| GPU | Price paid per hour | Per month, running 24/7 | Commands per minute | Cost per 1000 commands |
+|---|---|---|---|---|
+| **RTX 3060** ⭐ cheapest per command | $0.067 | **~$49** | ~100 | $0.011 |
+| RTX 3090 | $0.196 | ~$143 | ~225 | $0.015 |
+| RTX 4090 | $0.348 | ~$254 | ~240 | $0.024 |
 
-A 4090 only pays off for long recordings. Method, limits and raw numbers: [BENCHMARKS.md](BENCHMARKS.md).
+A month = 730 hours at the price paid on the day of the test. Vast prices move every day; a machine you
+stop when you do not need it costs less (you pay its hours, plus a little for storage). A 4090 only pays off for long recordings. Method, limits and raw numbers: [BENCHMARKS.md](BENCHMARKS.md).
 
 ## How it works
 
@@ -55,10 +57,19 @@ flowchart LR
 
 ## Three ways to install
 
-**1. One click on Vast.ai** - open the [template](https://cloud.vast.ai/?ref_id=622795&creator_id=622795&name=HebSTT%20-%20Hebrew%20speech-to-text%20(ivrit-ai%20turbo)), pick an offer (an RTX 3060 is enough),
-rent. The machine installs and starts HebSTT by itself (first start: download of the model, a few minutes).
-The secret token is written to `/root/STT_AUTH_TOKEN.txt` on the machine (or set `STT_AUTH_TOKEN` in the template).
-The service listens on port `8000` of the instance (see the port mapping in the Vast console).
+**1. One click on Vast.ai, nothing to install** - open the [template](https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635), pick an offer
+(an RTX 3060 is enough), rent. The template uses the ready-made image `ghcr.io/showf68/hebstt` (code,
+dependencies and official model already inside): the machine only downloads it and starts the service.
+Measured 2026-12-14 on a fresh RTX 3060: **service answering 4 minutes after renting**, no install step.
+The secret token is in `/root/STT_AUTH_TOKEN.txt` on the machine (or set `STT_AUTH_TOKEN` in the template);
+the service listens on port `8000` (see the port mapping in the Vast console). Destroy the machine when done.
+
+**Any machine with Docker and an NVIDIA GPU**, same image:
+
+```bash
+docker run -d --gpus all -p 8000:8000 --name hebstt ghcr.io/showf68/hebstt:latest
+docker logs hebstt | grep STT_AUTH_TOKEN     # the generated token (or pass -e STT_AUTH_TOKEN=...)
+```
 
 **2. By hand** (any machine with an NVIDIA GPU and its driver):
 
@@ -133,9 +144,11 @@ Not measured (do not assume):
   official model: calibrate on your audio.
 - Capacity per GPU and price: see [BENCHMARKS.md](BENCHMARKS.md) (only filled with measured values).
 
-Tested end to end on 2026-12-13 on a freshly rented Vast.ai RTX 3060 with the one-click start
-(`pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` image): install in about 3 minutes, service reachable
-from outside, `401` without the token, correct Hebrew text with it (a single word in 0.55 s, a sentence in 0.39 s).
+Tested end to end on freshly rented Vast.ai RTX 3060 machines:
+- 2026-12-13, install script on the `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` image: install in about
+  3 minutes, `401` without the token, correct Hebrew text with it (a single word in 0.55 s, a sentence in 0.39 s);
+- 2026-12-14, ready-made image `ghcr.io/showf68/hebstt` through the template: service answering 4 minutes
+  after renting (image download only, nothing installed), `401` without the token, correct Hebrew text with it.
 The by-hand path on the `nvidia/cuda` image of the Hebrew guide was not re-run separately.
 
 ## Pitfalls already paid for

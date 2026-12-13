@@ -67,8 +67,8 @@ STEP 2 - FIND THE CHEAPEST SUITABLE OFFER:
    monthly cost if run 24/7 = price x 730) and your recommendation. Wait for my choice.
 
 STEP 3 - RENT, INSTALL, TEST:
- - vastai create instance OFFER_ID --image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime --disk 30 --ssh --direct --label hebstt-test --cancel-unavail --env '-p 8000:8000' --onstart-cmd 'curl -fsSL https://raw.githubusercontent.com/showf68/hebstt/main/deploy/vast_onstart.sh -o /root/hebstt_onstart.sh && bash /root/hebstt_onstart.sh'
-   (tested 2026-12-13: installs and starts by itself in about 3 minutes; token in /root/STT_AUTH_TOKEN.txt; public port = mapping of 8000/tcp in `vastai show instance ID --raw`)
+ - vastai create instance OFFER_ID --image ghcr.io/showf68/hebstt:latest --disk 30 --ssh --direct --label hebstt --cancel-unavail --env '-p 8000:8000' --onstart-cmd 'HEBSTT_FOREGROUND=0 bash /opt/hebstt/vast_onstart.sh'
+   (tested 2026-12-14: ready-made image, nothing to install, service answering about 4 minutes after renting; token in /root/STT_AUTH_TOKEN.txt; public port = mapping of 8000/tcp in `vastai show instance ID --raw`)
  - Attach my SSH public key (vastai attach ssh INSTANCE_ID "<public key>"), wait up to 2
    minutes for it to be accepted, get the address with `vastai ssh-url INSTANCE_ID`.
  - On the machine: apt-get install -y python3 python3-venv python3-pip git curl openssl ;
@@ -144,8 +144,8 @@ deploy/*.sh. המודל הוא ivrit-ai/whisper-large-v3-turbo-ct2 הרשמי (�
    מחיר × 730) ואת המלצתך. חכה לבחירתי.
 
 שלב 3 – שכירות, התקנה ובדיקה:
- - vastai create instance OFFER_ID --image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime --disk 30 --ssh --direct --label hebstt-test --cancel-unavail --env '-p 8000:8000' --onstart-cmd 'curl -fsSL https://raw.githubusercontent.com/showf68/hebstt/main/deploy/vast_onstart.sh -o /root/hebstt_onstart.sh && bash /root/hebstt_onstart.sh'
-   (tested 2026-12-13: installs and starts by itself in about 3 minutes; token in /root/STT_AUTH_TOKEN.txt; public port = mapping of 8000/tcp in `vastai show instance ID --raw`)
+ - vastai create instance OFFER_ID --image ghcr.io/showf68/hebstt:latest --disk 30 --ssh --direct --label hebstt --cancel-unavail --env '-p 8000:8000' --onstart-cmd 'HEBSTT_FOREGROUND=0 bash /opt/hebstt/vast_onstart.sh'
+   (tested 2026-12-14: ready-made image, nothing to install, service answering about 4 minutes after renting; token in /root/STT_AUTH_TOKEN.txt; public port = mapping of 8000/tcp in `vastai show instance ID --raw`)
  - הצמד את מפתח ה-ssh הציבורי שלי (vastai attach ssh INSTANCE_ID "<מפתח ציבורי>"), חכה עד שתי דקות לקבלתו, וקבל את
    הכתובת עם `vastai ssh-url INSTANCE_ID`.
  - במכונה: apt-get install -y python3 python3-venv python3-pip git curl openssl ; שכפל את המאגר ; nvidia-smi
