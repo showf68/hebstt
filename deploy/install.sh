@@ -11,8 +11,11 @@ MODEL_REPO="${STT_MODEL_REPO:-ivrit-ai/whisper-large-v3-turbo-ct2}"
 MODEL_REVISION="${STT_MODEL_REVISION:-72ad623a37947395efcc3933132353790e5a12f5}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-command -v nvidia-smi >/dev/null || { echo "nvidia-smi not found: no NVIDIA driver on this machine" >&2; exit 1; }
-nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+# HEBSTT_SKIP_GPU_CHECK=1: building the ready-made Docker image (no GPU during "docker build").
+if [ "${HEBSTT_SKIP_GPU_CHECK:-0}" != "1" ]; then
+  command -v nvidia-smi >/dev/null || { echo "nvidia-smi not found: no NVIDIA driver on this machine" >&2; exit 1; }
+  nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+fi
 
 mkdir -p "${HEBSTT_HOME}/models"
 cp "${HERE}/server/hebstt_server.py" "${HEBSTT_HOME}/"

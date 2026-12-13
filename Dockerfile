@@ -1,0 +1,21 @@
+# HebSTT ready-made image: code + dependencies + official model already inside.
+# On Vast.ai the template uses it directly: nothing to download or install at start, only the model load.
+# Same base as the tested one-click start, so most layers are often already cached on Vast hosts.
+FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends git openssl curl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV HEBSTT_HOME=/opt/hebstt
+COPY . /opt/hebstt-src
+RUN HEBSTT_SKIP_GPU_CHECK=1 bash /opt/hebstt-src/deploy/install.sh \
+ && /opt/hebstt/venv/bin/pip cache purge || true
+RUN test -f /opt/hebstt/models/whisper-large-v3-turbo-ct2/model.bin \
+ && test -x /opt/hebstt/venv/bin/gunicorn \
+ && touch /opt/hebstt/.prebuilt \
+ && cp /opt/hebstt-src/deploy/vast_onstart.sh /opt/hebstt/vast_onstart.sh
+
+EXPOSE 8000
+# Plain "docker run --gpus all -p 8000:8000 ghcr.io/showf68/hebstt": token in the logs if not given.
+ENV HEBSTT_FOREGROUND=1
+CMD ["bash", "/opt/hebstt/vast_onstart.sh"]
