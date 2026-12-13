@@ -25,8 +25,20 @@ case "${STT_HOST}" in
 esac
 
 # CUDA libs installed as pip wheels live inside the venv: make them visible to CTranslate2.
-site="$("${HEBSTT_HOME}/venv/bin/python" -c 'import site; print(site.getsitepackages()[0])')"
-export LD_LIBRARY_PATH="${site}/nvidia/cublas/lib:${site}/nvidia/cudnn/lib:${LD_LIBRARY_PATH:-}"
+# (They may come from the venv itself or from the image's Python when the venv reuses it.)
+cuda_libs="$("${HEBSTT_HOME}/venv/bin/python" - <<'PY'
+import os
+dirs = []
+for name in ("nvidia.cublas", "nvidia.cudnn"):
+    try:
+        mod = __import__(name, fromlist=["_"])
+        dirs += [os.path.join(p, "lib") for p in mod.__path__]
+    except Exception:
+        pass
+print(":".join(dirs))
+PY
+)"
+export LD_LIBRARY_PATH="${cuda_libs:+${cuda_libs}:}${LD_LIBRARY_PATH:-}"
 
 cd "${HEBSTT_HOME}"
 # --workers 1  : ONE process only. Two processes would load the model twice (+~2.3 GB VRAM each)

@@ -18,9 +18,23 @@ mkdir -p "${HEBSTT_HOME}/models"
 cp "${HERE}/server/hebstt_server.py" "${HEBSTT_HOME}/"
 cp "${HERE}"/deploy/*.sh "${HERE}/deploy/hebstt.supervisor.conf" "${HEBSTT_HOME}/"
 cp -r "${HERE}/tools" "${HEBSTT_HOME}/"
-python3 -m venv "${HEBSTT_HOME}/venv"
+# CUDA 12 + cuDNN 9 already in the image? Reuse them instead of downloading ~1.2 GB of NVIDIA wheels
+# (measured 2026-12-13: ~20 extra minutes on a Vast host limited to ~1 MB/s per connection).
+#  - PyTorch images (e.g. pytorch/pytorch:*-cuda12*-cudnn9-*): the libs are Python packages -> venv sees them
+#  - nvidia/cuda:*-cudnn-runtime images: the libs are system-wide (ldconfig)
+VENV_OPTS=""
+REQ="${HERE}/requirements.txt"
+if python3 -c "import nvidia.cublas, nvidia.cudnn" 2>/dev/null; then
+  echo "CUDA libraries found in the image's Python: reusing them (--system-site-packages)"
+  VENV_OPTS="--system-site-packages"
+  REQ="$(mktemp)"; grep -v '^nvidia-' "${HERE}/requirements.txt" > "${REQ}"
+elif ldconfig -p 2>/dev/null | grep -q 'libcudnn.so.9' && ldconfig -p 2>/dev/null | grep -q 'libcublas.so.12'; then
+  echo "CUDA libraries found system-wide: not downloading the NVIDIA wheels"
+  REQ="$(mktemp)"; grep -v '^nvidia-' "${HERE}/requirements.txt" > "${REQ}"
+fi
+python3 -m venv ${VENV_OPTS} "${HEBSTT_HOME}/venv"
 "${HEBSTT_HOME}/venv/bin/pip" install --upgrade pip
-"${HEBSTT_HOME}/venv/bin/pip" install -r "${HERE}/requirements.txt"
+"${HEBSTT_HOME}/venv/bin/pip" install -r "${REQ}"
 # A known pitfall: an outdated brotli breaks some Hugging Face downloads.
 "${HEBSTT_HOME}/venv/bin/pip" install -U brotli
 
