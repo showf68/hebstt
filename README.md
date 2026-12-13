@@ -1,21 +1,66 @@
-# HebSTT
+<p align="center">
+  <img src="assets/banner.jpg" alt="HebSTT - Hebrew speech-to-text on your own GPU" width="100%">
+</p>
 
-A small, self-hostable **Hebrew speech-to-text HTTP service** for a rented GPU.
-It wraps [faster-whisper](https://github.com/SYSTRAN/faster-whisper) around the
-official [`ivrit-ai/whisper-large-v3-turbo-ct2`](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2)
-model (Apache-2.0) and adds what a production service needs: bearer-token auth, a real
-GPU health probe with fail-fast restart, confidence scores in the answer, a VRAM guard,
-and load-test tools.
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-0b1f3a"></a>
+  <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2"><img alt="Model: ivrit-ai turbo" src="https://img.shields.io/badge/model-ivrit--ai%20turbo-c9a24b"></a>
+  <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min at $0.067/h" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20%240.067%2Fh-12294a"></a>
+  <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/%D7%9E%D7%93%D7%A8%D7%99%D7%9A-%D7%91%D7%A2%D7%91%D7%A8%D7%99%D7%AA-c9a24b"></a>
+</p>
 
-> This repository contains **code, scripts and documentation only. No model weights.**
-> The model you download is the public ivrit.ai one, not a private fine-tune.
+<p align="center"><b>Hebrew audio in, Hebrew text out, on a GPU you rent by the hour.</b><br>
+Open-source HTTP service around the official <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2"><code>ivrit-ai/whisper-large-v3-turbo-ct2</code></a> model.</p>
 
-- Full step-by-step guide for beginners (Hebrew): **[README.he.md](README.he.md)**
-- Let an AI agent do it for you (finds the cheapest suitable Vast.ai offer, installs, tests, sizes): **[PROMPT_AGENT.md](PROMPT_AGENT.md)**
-- Capacity table by GPU and price: **[BENCHMARKS.md](BENCHMARKS.md)**
-- Maintainer notes before publishing: [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md)
+<p align="center">
+  <a href="README.he.md"><b>📖 מדריך מלא בעברית</b></a> ·
+  <a href="https://cloud.vast.ai/?ref_id=622795&creator_id=622795&name=HebSTT%20-%20Hebrew%20speech-to-text%20(ivrit-ai%20turbo)"><b>🚀 One-click on Vast.ai</b></a> ·
+  <a href="PROMPT_AGENT.md"><b>🤖 Let an AI agent install it</b></a> ·
+  <a href="BENCHMARKS.md"><b>📊 Measured capacity</b></a> ·
+  <a href="https://huggingface.co/spaces/showf/hebstt"><b>🤗 Hugging Face page</b></a>
+</p>
 
-## Quick start (on a machine with an NVIDIA GPU, driver installed)
+---
+
+## Why
+
+- **Fixed price per hour** instead of paying per audio minute: with a lot of audio, much cheaper.
+- **Privacy**: the audio only goes to the machine you rented.
+- **Control**: vocabulary hints, confidence scores in every answer, your own fallback rules.
+
+Not included: translation, language detection (Hebrew is forced), Yiddish.
+
+## Which GPU? (measured 2026-12-13)
+
+Voice commands of 3 to 7 s, 95 % of answers under 3 s, one rented Vast.ai machine per GPU type:
+
+| GPU | Price paid per hour | Commands per minute | Cost per 1000 commands |
+|---|---|---|---|
+| **RTX 3060** ⭐ cheapest per command | $0.067 | ~100 | $0.011 |
+| RTX 3090 | $0.196 | ~225 | $0.015 |
+| RTX 4090 | $0.348 | ~240 | $0.024 |
+
+A 4090 only pays off for long recordings. Method, limits and raw numbers: [BENCHMARKS.md](BENCHMARKS.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Your app] -- "POST /transcribe<br/>audio + Bearer token" --> B[gunicorn · 1 process, N threads]
+  B --> C[faster-whisper<br/>VAD + beam search]
+  C --> D[(ivrit-ai turbo<br/>CTranslate2 · GPU)]
+  D --> C --> B -- "JSON: text, segments,<br/>confidence, rtf" --> A
+  E[vram_guard] -. watches .-> D
+```
+
+## Three ways to install
+
+**1. One click on Vast.ai** - open the [template](https://cloud.vast.ai/?ref_id=622795&creator_id=622795&name=HebSTT%20-%20Hebrew%20speech-to-text%20(ivrit-ai%20turbo)), pick an offer (an RTX 3060 is enough),
+rent. The machine installs and starts HebSTT by itself (first start: download of the model, a few minutes).
+The secret token is written to `/root/STT_AUTH_TOKEN.txt` on the machine (or set `STT_AUTH_TOKEN` in the template).
+The service listens on port `8000` of the instance (see the port mapping in the Vast console).
+
+**2. By hand** (any machine with an NVIDIA GPU and its driver):
 
 ```bash
 git clone https://github.com/showf68/hebstt hebstt-src && cd hebstt-src
@@ -27,6 +72,11 @@ curl -sS -H "Authorization: Bearer $STT_AUTH_TOKEN" -F audio=@sample.wav http://
 ```
 
 Answer (abridged): `{"text": "...", "segments": [...], "rtf": 0.03, "confidence": {"avg_logprob_mean": -0.12, "no_speech_prob_max": 0.01, ...}}`
+
+Beginners: the [Hebrew guide](README.he.md) explains every step, from renting the machine to switching it off.
+
+**3. With an AI agent** - paste [PROMPT_AGENT.md](PROMPT_AGENT.md) into Claude, ChatGPT or similar: it asks about
+your traffic, finds the cheapest suitable offer, installs, tests, and reports, within a budget you confirm.
 
 ## API
 
@@ -82,9 +132,11 @@ Not measured (do not assume):
   (70-clip bench: 68 % of answers kept at 3.18 % CER). The same number may not suit the
   official model: calibrate on your audio.
 - Capacity per GPU and price: see [BENCHMARKS.md](BENCHMARKS.md) (only filled with measured values).
-- This release was syntax-checked (`bash -n`, `python -m py_compile`) and the HTTP layer
-  (auth, errors, answer format) was exercised against a stub model. **The GPU path of this
-  exact repository state was not re-run on a freshly rented machine** at the time of writing.
+
+Tested end to end on 2026-12-13 on a freshly rented Vast.ai RTX 3060 with the one-click start
+(`pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` image): install in about 3 minutes, service reachable
+from outside, `401` without the token, correct Hebrew text with it (a single word in 0.55 s, a sentence in 0.39 s).
+The by-hand path on the `nvidia/cuda` image of the Hebrew guide was not re-run separately.
 
 ## Pitfalls already paid for
 
@@ -106,3 +158,8 @@ Code: Apache-2.0 (`LICENSE`). Model `ivrit-ai/whisper-large-v3-turbo(-ct2)`: Apa
 (checked on its Hugging Face page, 2026-12-13). faster-whisper, CTranslate2, gunicorn: MIT.
 Flask and PyAV: BSD-3-Clause. The NVIDIA CUDA/cuDNN wheels are installed from PyPI under
 NVIDIA's own license and are not redistributed here.
+
+---
+
+<sub>The Vast.ai links in this repository carry a referral code: if you sign up through them, the
+publisher receives a small credit from Vast.ai, at no extra cost to you. You can also go to vast.ai directly.</sub>
