@@ -157,6 +157,9 @@ The by-hand path on the `nvidia/cuda` image of the Hebrew guide was not re-run s
 
 ## Pitfalls already paid for
 
+- **First start of a fresh machine**: the worker may crash once or twice (`SIGSEGV`) while loading the model,
+  then gunicorn respawns it and it runs (seen 2026-12-14: ready 9 s later; 3 restarts afterwards without a crash).
+
 - **`/health` says `ok` while the GPU is dead.** Probe with a real transcription.
 - **After a CUDA fault the process is useless**: it keeps answering 500. The server probes the
   engine and exits with code **1** so gunicorn respawns it (codes 3 and 4 stop the whole master).

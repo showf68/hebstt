@@ -15,7 +15,10 @@ set -uo pipefail
 echo "=== $(date -u +%FT%TZ) HebSTT onstart ==="
 
 # Vast puts the template environment variables in /etc/environment; load them if present.
+# HEBSTT_FOREGROUND is decided by whoever starts this script, never by /etc/environment.
+_fg="${HEBSTT_FOREGROUND:-0}"
 if [ -f /etc/environment ]; then set -a; . /etc/environment; set +a; fi
+HEBSTT_FOREGROUND="$_fg"
 
 REPO_URL="${HEBSTT_REPO:-https://github.com/showf68/hebstt}"
 SRC=/root/hebstt-src

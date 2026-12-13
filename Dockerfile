@@ -17,6 +17,7 @@ RUN test -f /opt/hebstt/models/whisper-large-v3-turbo-ct2/model.bin \
  && cp /opt/hebstt-src/deploy/vast_onstart.sh /opt/hebstt/vast_onstart.sh
 
 EXPOSE 8000
-# Plain "docker run --gpus all -p 8000:8000 ghcr.io/showf68/hebstt": token in the logs if not given.
-ENV HEBSTT_FOREGROUND=1
-CMD ["bash", "/opt/hebstt/vast_onstart.sh"]
+# Plain "docker run --gpus all -p 8000:8000 ghcr.io/showf68/hebstt": foreground, token in the logs if not given.
+# Set on the command only, never as an image ENV: Vast copies image ENV into /etc/environment, and the
+# on-start script would then print the token into /var/log/onstart.log (seen 2026-12-14).
+CMD ["env", "HEBSTT_FOREGROUND=1", "bash", "/opt/hebstt/vast_onstart.sh"]
