@@ -50,6 +50,26 @@ with VAD on, `avg_logprob` overlaps).
 Also measured: with the default temperature fallback, the same degraded file sent 4 times gave 4 different
 texts (one an invented "תודה רבה"). With `temperature=0`, none of the 150 clips was unstable.
 
+## 2b. Without a GPU (CPU only)  -  measured 2026-12-14
+
+It works, but it is slow. Hetzner Cloud `cpx42` (8 shared vCPU AMD EPYC Genoa, 16 GB, 0.134 EUR/h,
+about 83 EUR/month), same 60 public voice-command clips (3-7 s), same model converted to `int8`,
+faster-whisper 1.2.1, `beam_size=5`, VAD on:
+
+| Setting | Time per command (median / p95) | Commands per minute |
+|---|---|---|
+| one at a time, 8 threads | 4.6 s / 4.9 s | ~13 |
+| one at a time, 4 threads | 4.6 s / 4.9 s | ~13 |
+| 2 at once | 5.8 s / 6.5 s | ~20 |
+| 4 at once | 9.6 s / 10.5 s | ~24 |
+
+`beam_size=1` changed almost nothing (4.4 s): the encoder dominates. Real-time factor about 0.9 (one second
+of audio takes almost one second). Compared with an RTX 3060 at $0.067/h (~100 commands/min, under 3 s):
+about 5 times slower and more expensive per command. A CPU makes sense for tests or for a few long recordings
+that can wait, not for live voice menus. One machine, one day; smaller or dedicated CPU types were not
+available at test time (`cx43`, `cx53`: "error during placement"). The server in this repository loads the
+model on CUDA only: a CPU mode would need `device="cpu", compute_type="int8"` (not shipped yet).
+
 ## 3. Already measured (official model unless stated)
 
 | What | Result | Method | Date | Sample |

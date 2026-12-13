@@ -44,7 +44,8 @@ Voice commands of 3 to 7 s, 95 % of answers under 3 s, one rented Vast.ai machin
 | RTX 4090 | $0.348 | ~$254 | ~240 | $0.024 |
 
 A month = 730 hours at the price paid on the day of the test. Vast prices move every day; a machine you
-stop when you do not need it costs less (you pay its hours, plus a little for storage). A 4090 only pays off for long recordings. Method, limits and raw numbers: [BENCHMARKS.md](BENCHMARKS.md).
+stop when you do not need it costs less (you pay its hours, plus a little for storage). A 4090 only pays off for long recordings. **Without a GPU?** It runs, but about 5 times slower
+(4.6 s per short command on 8 CPU cores, ~13 commands/min): fine for tests, not for live use ([BENCHMARKS.md](BENCHMARKS.md) section 2b). Method, limits and raw numbers: [BENCHMARKS.md](BENCHMARKS.md).
 
 ## How it works
 
