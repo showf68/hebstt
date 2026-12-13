@@ -7,7 +7,7 @@
   <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2"><img alt="Model: ivrit-ai turbo" src="https://img.shields.io/badge/model-ivrit--ai%20turbo-c9a24b"></a>
   <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min, $0.067/h, ~$49/month" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20~%2449%2Fmonth-12294a"></a>
   <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt"><img alt="Ready-made image" src="https://img.shields.io/badge/docker-ghcr.io%2Fshowf68%2Fhebstt-c9a24b"></a>
-  <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/%D7%9E%D7%93%D7%A8%D7%99%D7%9A-%D7%91%D7%A2%D7%91%D7%A8%D7%99%D7%AA-c9a24b"></a>
+  <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/guide-Hebrew-c9a24b"></a>
 </p>
 
 <p align="center"><b>Hebrew audio in, Hebrew text out, on a GPU you rent by the hour.</b><br>
