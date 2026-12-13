@@ -1,0 +1,17 @@
+# faster-whisper 1.2.1 + CTranslate2 4.7.1 + av 16.1.0 are the versions that ran in production;
+# the other lines are ranges (not re-tested as a whole on a fresh GPU machine for this release).
+# av is PINNED ON PURPOSE: av 19.x breaks faster-whisper 1.2.1
+# ("TypeError: open() got an unexpected keyword argument 'metadata_errors'") and the worker dies
+# on every request while /health still answers 200.
+Flask>=3.0,<4
+ctranslate2==4.7.1
+faster-whisper==1.2.1
+gunicorn>=23,<28
+huggingface-hub>=1.0,<3
+av==16.1.0
+numpy>=2,<3
+# CUDA 12 runtime libraries as pip wheels (NVIDIA proprietary license, installed from PyPI by
+# you, never redistributed by this repository). Skip these two lines if your image already
+# ships CUDA 12 + cuDNN 9 system-wide.
+nvidia-cublas-cu12>=12,<13
+nvidia-cudnn-cu12>=9,<10

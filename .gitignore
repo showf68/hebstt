@@ -1,0 +1,31 @@
+# secrets and local configuration: NEVER commit
+.env
+*.env
+!*.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets/
+*.token
+# model weights and audio: too big, and weights come from the official Hugging Face repo
+models/
+*.bin
+*.safetensors
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+# python / local
+venv/
+.venv/
+__pycache__/
+*.pyc
+# logs and test output
+*.log
+/tmp/
+stress-out/
+
+# maintainer-only notes: contain internal search patterns, never publish
+PUBLICATION_CHECKLIST.md
