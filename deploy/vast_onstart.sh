@@ -1,5 +1,7 @@
 #!/bin/bash
 # HebSTT - one-click start on a Vast.ai machine (used by the public Vast template).
+# Template on-start command:
+#   curl -fsSL https://raw.githubusercontent.com/showf68/hebstt/main/deploy/vast_onstart.sh -o /root/hebstt_onstart.sh && bash /root/hebstt_onstart.sh
 # What it does, every time the machine starts:
 #   1. gets (or updates) this repository in /root/hebstt-src
 #   2. installs HebSTT once (venv + official model, ~1.6 GB download)
@@ -48,6 +50,10 @@ export STT_AUTH_TOKEN
 export STT_HOST="${STT_HOST:-0.0.0.0}"
 export STT_PORT="${STT_PORT:-8000}"
 
-pkill -f "hebstt_server:app" 2>/dev/null || true
+# Stop a previous copy. The [h] trick keeps pkill from matching its own command line (or this
+# script's text when it is passed with bash -c): without it the script killed itself here (2026-12-13).
+pkill -f "[r]un_forever.sh" 2>/dev/null || true
+pkill -f "[h]ebstt_server:app" 2>/dev/null || true
+sleep 1
 nohup bash "$HEBSTT_HOME/run_forever.sh" >> /root/hebstt-server.log 2>&1 &
 echo "service starting on ${STT_HOST}:${STT_PORT} (first model load takes some seconds)"
