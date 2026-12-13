@@ -292,7 +292,17 @@ STT_AUTH_TOKEN="$STT_AUTH_TOKEN" bash tools/stress.sh sample.wav 10 5
 - כמה שמע כל כרטיס מתמלל, ובאיזה מחיר: ראו [BENCHMARKS.md](BENCHMARKS.md), שמכיל רק ערכים שנמדדו.
 - הפקודות של Vast בסעיף 4 נבדקו מול עזרת הכלי (גרסה 1.14.0) ומול חיפוש אמיתי, אבל **לא שכרנו מכונה בפועל** כדי להריץ את כל המדריך מקצה לקצה. הסקריפטים נבדקו תחבירית (`bash -n`, `python -m py_compile`) ושכבת ה-HTTP (הרשאה, שגיאות, פורמט התשובה) נבדקה מול מודל מדומה, אך לא על כרטיס אמיתי.
 
-## 13. רישיונות
+## 13. אהבתם? עזרו לשפר
+
+- ⭐ **תנו כוכב לפרויקט** (הכפתור בפינה העליונה של העמוד ב-GitHub): זו הדרך הפשוטה להגיד תודה, והיא עוזרת לאחרים למצוא אותו.
+- 💬 **שאלות, רעיונות, מדידות מהכרטיס שלכם**: [דיונים](https://github.com/showf68/hebstt/discussions).
+- 🐞 **משהו לא עובד**: [פתחו דיווח](https://github.com/showf68/hebstt/issues/new/choose) (איזה כרטיס, מה שלחתם, מה חזר).
+- 🔧 **רוצים לשפר בעצמכם**: מעתיקים את הפרויקט לחשבון שלכם, משנים, ושולחים [הצעת שינוי](https://github.com/showf68/hebstt/pulls). כדאי לקרוא קודם את [CONTRIBUTING.md](CONTRIBUTING.md) (קצר): רק מה שנמדד, בלי סודות, בלי הקלטות של אנשים אחרים.
+- אפשר גם לכתוב בדף שלנו ב-[Hugging Face](https://huggingface.co/spaces/showf/hebstt/discussions).
+
+כל הודעה נקראת.
+
+## 14. רישיונות
 
 הקוד: Apache-2.0 (קובץ `LICENSE`). המודל: Apache-2.0. הספריות faster-whisper, CTranslate2 ו-gunicorn: MIT. Flask ו-PyAV: BSD-3. ספריות CUDA של NVIDIA מותקנות מ-PyPI ברישיון של NVIDIA ואינן מופצות כאן.
 

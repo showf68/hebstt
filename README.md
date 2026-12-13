@@ -21,6 +21,8 @@ Open-source HTTP service around the official <a href="https://huggingface.co/ivr
   <a href="https://huggingface.co/spaces/showf/hebstt"><b>🤗 Hugging Face page</b></a>
 </p>
 
+<p align="center">⭐ <b>Useful to you? <a href="https://github.com/showf68/hebstt">Star the repository</a></b>: it helps other people find it.</p>
+
 ---
 
 ## Why
@@ -164,6 +166,16 @@ The by-hand path on the `nvidia/cuda` image of the Hebrew guide was not re-run s
   disappeared from the machine, only renting another machine helps.
 - Apps with a short client timeout (the original one used about 3 s for voice commands) must
   have a fallback: an empty or failed answer must never break the call flow.
+
+## Like it? Help make it better
+
+- ⭐ **Star the repository** (button at the top right of this page): it is the simplest way to say thanks and it helps others find it.
+- 💬 **Questions, ideas, your own measurements**: [Discussions](https://github.com/showf68/hebstt/discussions).
+- 🐞 **Something broken**: [open an issue](https://github.com/showf68/hebstt/issues/new/choose) (GPU, image, what you sent, what came back).
+- 🔧 **Improve it yourself**: fork, change, and open a [pull request](https://github.com/showf68/hebstt/pulls). Read [CONTRIBUTING.md](CONTRIBUTING.md) first (short): measured claims only, no secrets, no audio of other people.
+- Ideas we would love: a benchmark on your GPU type, better VAD settings for very short words, a client library (Python, PHP, Node), a CPU-only mode for tests.
+
+Every message is read.
 
 ## Licenses
 

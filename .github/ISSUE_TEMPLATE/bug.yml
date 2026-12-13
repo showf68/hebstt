@@ -1,0 +1,12 @@
+name: Something does not work / משהו לא עובד
+description: A bug, a crash, a wrong answer from the service.
+labels: [bug]
+body:
+  - type: input
+    id: gpu
+    attributes: {label: GPU and where (Vast, own machine...), placeholder: "RTX 3060 on Vast, ready-made image"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: What you did and what came back, description: "Command, HTTP code, logs (/root/hebstt-onstart.log, /root/hebstt-server.log). Remove tokens and IP addresses."}
+    validations: {required: true}

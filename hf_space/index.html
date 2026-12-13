@@ -86,6 +86,13 @@
   .facts div{padding-inline-start:16px;border-inline-start:3px solid var(--gold)}
   .facts b{color:var(--navy)}
 
+  .join{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;text-align:center}
+  .join .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;color:var(--navy);background:var(--paper);transition:border-color .2s,transform .2s}
+  .pill:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .pill.star{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .pill.star:hover{color:#fff}
+  .join p{margin:0 auto;color:var(--muted);max-width:60ch}
   footer{background:var(--navy);color:#b9c4d4;padding:36px 0 44px;font-size:var(--t-small)}
   footer a{color:#fff}
 
@@ -112,8 +119,8 @@
     <a class="btn" href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">הפעלה בלחיצה אחת</a>
     <p class="alt">או <a href="https://github.com/showf68/hebstt/blob/main/README.he.md">המדריך המלא בעברית</a> · <a href="https://github.com/showf68/hebstt">הקוד</a></p>
     <div class="proof">
-      <span>מ-<b class="num">$0.067</b> לשעה, <b class="num">~$49</b> לחודש</span>
-      <span><b class="num">~100</b> פקודות קוליות בדקה</span>
+      <span>מ-<b class="num">$0.067</b> לשעה, כ-<b class="num">$49</b> לחודש</span>
+      <span>כ-<b>100</b> פקודות קוליות בדקה</span>
       <span>מילה אחת ב-<b class="num">0.55</b> שניות</span>
     </div>
   </div>
@@ -141,9 +148,9 @@
       <table>
         <thead><tr><th>כרטיס</th><th>לשעה</th><th>לחודש, פועל כל הזמן</th><th>פקודות בדקה</th><th>עלות ל-1000 פקודות</th></tr></thead>
         <tbody>
-          <tr class="best"><td class="big">RTX 3060 <span class="tag">הכי משתלם</span></td><td class="num">$0.067</td><td class="num big">~$49</td><td class="num">~100</td><td class="num">$0.011</td></tr>
-          <tr><td class="big">RTX 3090</td><td class="num">$0.196</td><td class="num big">~$143</td><td class="num">~225</td><td class="num">$0.015</td></tr>
-          <tr><td class="big">RTX 4090</td><td class="num">$0.348</td><td class="num big">~$254</td><td class="num">~240</td><td class="num">$0.024</td></tr>
+          <tr class="best"><td class="big">RTX 3060 <span class="tag">הכי משתלם</span></td><td class="num">$0.067</td><td class="big">כ-<span class="num">$49</span></td><td>כ-100</td><td class="num">$0.011</td></tr>
+          <tr><td class="big">RTX 3090</td><td class="num">$0.196</td><td class="big">כ-<span class="num">$143</span></td><td>כ-225</td><td class="num">$0.015</td></tr>
+          <tr><td class="big">RTX 4090</td><td class="num">$0.348</td><td class="big">כ-<span class="num">$254</span></td><td>כ-240</td><td class="num">$0.024</td></tr>
         </tbody>
       </table>
     </div>
@@ -187,8 +194,21 @@
       <div><b>אבטחה.</b> השירות מסרב לעלות לרשת בלי מפתח סודי, ובלי מפתח הבקשה נדחית.</div>
       <div><b>יציבות.</b> הפעלה מחדש אוטומטית כשהכרטיס נתקע, ושמירה על זיכרון הכרטיס.</div>
       <div><b>פרטיות.</b> השמע עובר רק למכונה ששכרתם.</div>
-      <div><b>נבדק מקצה לקצה</b> על מכונה חדשה ב-13 בדצמבר 2026: מילה אחת ב-<span class="num">0.55</span> שניות, משפט ב-<span class="num">0.39</span>.</div>
+      <div><b>נבדק מקצה לקצה</b> על מכונות חדשות: מילה אחת ב-<span class="num">0.55</span> שניות, משפט ב-<span class="num">0.39</span>, ועם התמונה המוכנה השירות ענה 4 דקות אחרי השכירה (14 בדצמבר 2026).</div>
       <div><b>מה הוא לא עושה.</b> לא מתרגם, לא מזהה שפה, ולא מתאים לאידיש.</div>
+    </div>
+  </section>
+  <section id="join">
+    <div class="join">
+      <h2>אהבתם את הפרויקט? תנו לו כוכב</h2>
+      <p>כוכב ב-GitHub עוזר לאחרים למצוא אותו. ואפשר לעזור לשפר: לספר על תקלה, להציע רעיון, לשתף מדידה מהכרטיס שלכם, או לשלוח הצעת שינוי לקוד. כל הודעה נקראת.</p>
+      <div class="row">
+        <a class="pill star" href="https://github.com/showf68/hebstt">★ כוכב ב-GitHub</a>
+        <a class="pill" href="https://github.com/showf68/hebstt/discussions">שאלות ורעיונות</a>
+        <a class="pill" href="https://github.com/showf68/hebstt/issues/new/choose">לדווח על תקלה</a>
+        <a class="pill" href="https://github.com/showf68/hebstt/blob/main/CONTRIBUTING.md">לשלוח הצעת שינוי</a>
+        <a class="pill" href="https://huggingface.co/spaces/showf/hebstt/discussions">לכתוב לנו כאן</a>
+      </div>
     </div>
   </section>
 </main>
