@@ -39,6 +39,12 @@ fi
 
 if [ ! -x "$HEBSTT_HOME/venv/bin/gunicorn" ] || [ ! -f "$HEBSTT_HOME/models/whisper-large-v3-turbo-ct2/model.bin" ]; then
   bash "$SRC/deploy/install.sh" || { echo "install failed"; exit 1; }
+  cp "$SRC/requirements.txt" "$HEBSTT_HOME/.requirements.installed"
+elif ! cmp -s "$SRC/requirements.txt" "$HEBSTT_HOME/.requirements.installed"; then
+  # the update changed the Python dependencies: reinstall (model already there, kept)
+  echo "requirements.txt changed: reinstalling dependencies"
+  bash "$SRC/deploy/install.sh" || { echo "install failed"; exit 1; }
+  cp "$SRC/requirements.txt" "$HEBSTT_HOME/.requirements.installed"
 else
   # keep the server code in sync with the repository after an update
   cp "$SRC/server/hebstt_server.py" "$HEBSTT_HOME/"
@@ -65,6 +71,8 @@ export STT_PORT="${STT_PORT:-8000}"
 # script's text when it is passed with bash -c): without it the script killed itself here (2026-12-13).
 pkill -f "[r]un_forever.sh" 2>/dev/null || true
 pkill -f "[h]ebstt_server:app" 2>/dev/null || true
+# wait (max 20 s) until the old copy is really gone, so the new one does not hit "Address already in use"
+for _ in $(seq 1 20); do pgrep -f "[h]ebstt_server:app" >/dev/null || break; sleep 1; done
 sleep 1
 if [ "${HEBSTT_FOREGROUND:-0}" = "1" ]; then
   echo "service starting on ${STT_HOST}:${STT_PORT}"

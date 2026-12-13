@@ -8,8 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends git openssl cur
 
 ENV HEBSTT_HOME=/opt/hebstt
 COPY . /opt/hebstt-src
+# a failed install must fail the build (no "|| true" around it)
 RUN HEBSTT_SKIP_GPU_CHECK=1 bash /opt/hebstt-src/deploy/install.sh \
- && /opt/hebstt/venv/bin/pip cache purge || true
+ && { /opt/hebstt/venv/bin/pip cache purge || true; }
 RUN test -f /opt/hebstt/models/whisper-large-v3-turbo-ct2/model.bin \
  && test -x /opt/hebstt/venv/bin/gunicorn \
  && touch /opt/hebstt/.prebuilt \

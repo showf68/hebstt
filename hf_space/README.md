@@ -17,4 +17,5 @@ Open-source Hebrew speech-to-text HTTP service around the official
 [`ivrit-ai/whisper-large-v3-turbo-ct2`](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2) model.
 
 - Code, Hebrew guide, AI-agent prompt, measured capacity per GPU: https://github.com/showf68/hebstt
-- One-click start on Vast.ai (installs itself in about 3 minutes): see the page above.
+- One-click start on Vast.ai with the ready-made image `ghcr.io/showf68/hebstt` (nothing to install; service answering about 4 minutes after renting, measured once on 2026-12-14): see the page above.
+- Like it? Star it on GitHub; questions, ideas and pull requests welcome there.

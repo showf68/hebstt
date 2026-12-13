@@ -151,6 +151,8 @@ Tested end to end on freshly rented Vast.ai RTX 3060 machines:
   3 minutes, `401` without the token, correct Hebrew text with it (a single word in 0.55 s, a sentence in 0.39 s);
 - 2026-12-14, ready-made image `ghcr.io/showf68/hebstt` through the template: service answering 4 minutes
   after renting (image download only, nothing installed), `401` without the token, correct Hebrew text with it.
+  One host only: the download time depends on the host's bandwidth.
+- Plain `docker run` of the same image on your own machine (foreground mode, token printed in the log) was not tested separately.
 The by-hand path on the `nvidia/cuda` image of the Hebrew guide was not re-run separately.
 
 ## Pitfalls already paid for
