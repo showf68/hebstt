@@ -2,28 +2,26 @@
   <img src="assets/banner.jpg" alt="HebSTT - Hebrew speech-to-text on your own GPU" width="100%">
 </p>
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-0b1f3a"></a>
-  <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><img alt="Model: HebSTT telephone v11" src="https://img.shields.io/badge/model-HebSTT%20telephone%20v11-c9a24b"></a>
-  <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min, $0.067/h, ~$49/month" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20~%2449%2Fmonth-12294a"></a>
-  <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt"><img alt="Ready-made image" src="https://img.shields.io/badge/docker-ghcr.io%2Fshowf68%2Fhebstt-c9a24b"></a>
-  <a href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
-  <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/guide-Hebrew-c9a24b"></a>
-</p>
-
-<p align="center"><b>Hebrew audio in, Hebrew text out, on a GPU you rent by the hour.</b><br>
-Open-source HTTP service with our own <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><b>Hebrew telephone model</b></a>, fine-tuned from ivrit.ai's turbo:<br>
-on real phone calls, <b>28 % fewer errors</b> than the official model, <b>2x fewer on short dictations</b>.</p>
+<h3 align="center">Hebrew speech-to-text for phone calls, on your own GPU</h3>
 
 <p align="center">
-  <a href="README.he.md"><b>📖 מדריך מלא בעברית</b></a> ·
-  <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635"><b>🚀 One-click on Vast.ai</b></a> ·
-  <a href="PROMPT_AGENT.md"><b>🤖 Let an AI agent install it</b></a> ·
-  <a href="BENCHMARKS.md"><b>📊 Measured capacity</b></a> ·
-  <a href="https://huggingface.co/spaces/showf/hebstt"><b>🤗 Hugging Face page</b></a>
+Our own Hebrew telephone model, fine-tuned from ivrit.ai, plus a ready-to-run server.<br>
+On real phone calls: <b>28 % fewer errors</b> than the official model, <b>2x fewer</b> on short dictations.
 </p>
 
-<p align="center">⭐ <b>Useful to you? <a href="https://github.com/showf68/hebstt">Star the repository</a></b>: it helps other people find it.</p>
+<p align="center">
+  <a href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb"><img alt="Try it free in Google Colab" src="https://img.shields.io/badge/Try_it_free-Google_Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white"></a>
+  <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635"><img alt="Run it: one click on Vast.ai" src="https://img.shields.io/badge/Run_it-1_click_on_Vast.ai-0b1f3a?style=for-the-badge"></a>
+  <a href="README.he.md"><img alt="Full guide in Hebrew" src="https://img.shields.io/badge/Guide-Hebrew-c9a24b?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/showf/hebstt-he-v11-ct2">Model</a> ·
+  <a href="BENCHMARKS.md">Measured capacity</a> ·
+  <a href="https://huggingface.co/spaces/showf/hebstt">Hugging Face page</a> ·
+  <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt">Docker image</a> ·
+  <a href="LICENSE">Apache-2.0</a>
+</p>
 
 ## Start here: what do you want to do?
 
@@ -36,6 +34,8 @@ on real phone calls, <b>28 % fewer errors</b> than the official model, <b>2x few
 | 📖 **Read it in Hebrew**, step by step | [מדריך מלא בעברית](README.he.md) | - | - |
 
 **What is Colab?** A free Google service that runs code in your browser on Google's computers, including a free graphics card (NVIDIA T4) for a few hours a day. You only need a Google account. Good for testing and showing; not for a 24/7 server (sessions stop after a while).
+
+⭐ **Useful to you? [Star the repository](https://github.com/showf68/hebstt)**: it helps other people find it. Ideas and pull requests welcome ([how](#like-it-help-make-it-better)).
 
 ---
 
