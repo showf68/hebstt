@@ -107,6 +107,7 @@
     section{padding:48px 0}
   }
   @media (max-width:560px){
+    pre{font-size:12px;padding:16px}
     table{min-width:0}
     th,td{padding:12px 10px;white-space:normal}
     th:nth-child(5),td:nth-child(5){display:none}
@@ -138,7 +139,7 @@
     <p class="sub">אותן הקלטות לשני המודלים, שיעור שגיאות באותיות (נמדד ב-11 בדצמבר 2026, על שיחות שלא שימשו לאימון).</p>
     <div class="tbl">
       <table>
-        <thead><tr><th>מבחן</th><th>המודל הרשמי של ivrit.ai</th><th>המודל שלנו</th><th>שינוי</th></tr></thead>
+        <thead><tr><th>מבחן</th><th>ivrit.ai (רשמי)</th><th>המודל שלנו</th><th>שינוי</th></tr></thead>
         <tbody>
           <tr class="best"><td><b>כל ההכתבות בטלפון</b></td><td class="num">7.33%</td><td class="num"><b>5.31%</b></td><td><b>28% פחות שגיאות</b></td></tr>
           <tr><td>הכתבות קצרות (עד 5 שניות)</td><td class="num">4.96%</td><td class="num"><b>2.18%</b></td><td><b>יותר מפי 2 פחות</b></td></tr>
@@ -199,13 +200,15 @@
         <li>שדה רשות <code>initial_prompt</code>: מילים מהתחום שלכם.</li>
         <li><code>GET /health</code> לא נוגע בכרטיס: בודקים עם תמלול אמיתי.</li>
       </ul>
-<pre><span class="k">curl</span> -H "Authorization: Bearer $TOKEN" \
-     -F audio=@sample.wav \
-     http://IP:PORT/transcribe
+<pre><span class="k">curl</span> \
+  -H "Authorization: Bearer $TOKEN" \
+  -F audio=@sample.wav \
+  http://IP:PORT/transcribe
 
-{"text": "שלום, מה שלומך?",
+{"text": "<bdi dir="rtl">שלום, מה שלומך?</bdi>",
  "rtf": 0.03,
- "confidence": {"avg_logprob_mean": -0.12}}</pre>
+ "confidence": {
+   "avg_logprob_mean": -0.12}}</pre>
     </div>
   </section>
 

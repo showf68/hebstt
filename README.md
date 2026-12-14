@@ -10,16 +10,15 @@ On real phone calls: <b>28% fewer errors</b> than the official model, <b>2x fewe
 </p>
 
 <p align="center">
-  <a href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb"><img alt="Try it free in Google Colab" src="https://img.shields.io/badge/Try_it_free-Colab-c9a24b?style=for-the-badge&logo=googlecolab&logoColor=white&labelColor=0b1f3a"></a>
-  <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635"><img alt="Run it: one click on Vast.ai" src="https://img.shields.io/badge/Run_it-1_click_on_Vast.ai-c9a24b?style=for-the-badge&labelColor=0b1f3a"></a>
-  <a href="README.he.md"><img alt="Full guide in Hebrew" src="https://img.shields.io/badge/Guide-Hebrew-c9a24b?style=for-the-badge&labelColor=0b1f3a"></a>
+  <a href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb"><img alt="Try it free in Google Colab" src="https://img.shields.io/badge/Try_it_free-Colab-8a6a24?style=for-the-badge&logo=googlecolab&logoColor=white&labelColor=0b1f3a"></a>
+  <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635"><img alt="Run it: one click on Vast.ai" src="https://img.shields.io/badge/Run_it-1_click_on_Vast.ai-8a6a24?style=for-the-badge&labelColor=0b1f3a"></a>
+  <a href="README.he.md"><img alt="Full guide in Hebrew" src="https://img.shields.io/badge/Guide-Hebrew-8a6a24?style=for-the-badge&labelColor=0b1f3a"></a>
 </p>
 
 <p align="center">
   <a href="https://huggingface.co/showf/hebstt-he-v11-ct2">Model</a> ·
   <a href="BENCHMARKS.md">Measured capacity</a> ·
   <a href="https://showf68.github.io/hebstt/">Website (Hebrew)</a> ·
-  <a href="https://huggingface.co/spaces/showf/hebstt">Hugging Face page</a> ·
   <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt">Docker image</a> ·
   <a href="LICENSE">Apache-2.0</a>
 </p>
@@ -31,7 +30,7 @@ On real phone calls: <b>28% fewer errors</b> than the official model, <b>2x fewe
 | **Read it in Hebrew**, step by step | [מדריך מלא בעברית](README.he.md) |
 | **Try it now**: speak, see the Hebrew text | [Free Colab demo](https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb), then *Runtime → Run all* (free, ~2 min) |
 | **Run it for real** as a server for my app | [One click on Vast.ai](https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635): ready-made image, nothing to install (from ~$0.06/h, ~4 min) |
-| **Install it on my own machine** (NVIDIA GPU) | `docker run --gpus all -p 8000:8000 ghcr.io/showf68/hebstt` (~5 min) |
+| **Install it on my own machine** (NVIDIA GPU) | One `docker run` command: [see below](#three-ways-to-install) (~5 min) |
 | **Let an AI agent do everything** | Paste [PROMPT_AGENT.md](PROMPT_AGENT.md) into Claude or ChatGPT |
 
 **What is Colab?** A free Google service that runs code in your browser on Google's computers, including a free graphics card (NVIDIA T4) for a few hours a day. You only need a Google account. Good for testing and showing; not for a 24/7 server (sessions stop after a while).
