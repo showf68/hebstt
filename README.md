@@ -7,6 +7,7 @@
   <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><img alt="Model: HebSTT telephone v11" src="https://img.shields.io/badge/model-HebSTT%20telephone%20v11-c9a24b"></a>
   <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min, $0.067/h, ~$49/month" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20~%2449%2Fmonth-12294a"></a>
   <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt"><img alt="Ready-made image" src="https://img.shields.io/badge/docker-ghcr.io%2Fshowf68%2Fhebstt-c9a24b"></a>
+  <a href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
   <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/guide-Hebrew-c9a24b"></a>
 </p>
 
@@ -23,6 +24,18 @@ on real phone calls, <b>28 % fewer errors</b> than the official model, <b>2x few
 </p>
 
 <p align="center">⭐ <b>Useful to you? <a href="https://github.com/showf68/hebstt">Star the repository</a></b>: it helps other people find it.</p>
+
+## Start here: what do you want to do?
+
+| I want to... | Do this | Cost | Time |
+|---|---|---|---|
+| 🎙️ **Try it now**, speak and see the Hebrew text | [**Open the free Colab demo**](https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb), then *Runtime → Run all* | **Free** (Google's free GPU) | ~2 min |
+| 🚀 **Run it for real**, as a server for my app | [**One click on Vast.ai**](https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635) (ready-made image, nothing to install) | from ~$0.06/h, ~$45-49/month 24/7 | ~4 min |
+| 🖥️ **Install it on my own machine** (NVIDIA GPU) | `docker run --gpus all -p 8000:8000 ghcr.io/showf68/hebstt` | your hardware | ~5 min |
+| 🤖 **Let an AI agent do everything** | paste [PROMPT_AGENT.md](PROMPT_AGENT.md) into Claude or ChatGPT | the GPU it rents | - |
+| 📖 **Read it in Hebrew**, step by step | [מדריך מלא בעברית](README.he.md) | - | - |
+
+**What is Colab?** A free Google service that runs code in your browser on Google's computers, including a free graphics card (NVIDIA T4) for a few hours a day. You only need a Google account. Good for testing and showing; not for a 24/7 server (sessions stop after a while).
 
 ---
 
@@ -67,7 +80,7 @@ stop when you do not need it costs less (you pay its hours, plus a little for st
 flowchart LR
   A[Your app] -- "POST /transcribe<br/>audio + Bearer token" --> B[gunicorn · 1 process, N threads]
   B --> C[faster-whisper<br/>VAD + beam search]
-  C --> D[(ivrit-ai turbo<br/>CTranslate2 · GPU)]
+  C --> D[(HebSTT v11 model<br/>CTranslate2 · GPU)]
   D --> C --> B -- "JSON: text, segments,<br/>confidence, rtf" --> A
   E[vram_guard] -. watches .-> D
 ```
@@ -76,7 +89,7 @@ flowchart LR
 
 **1. One click on Vast.ai, nothing to install** - open the [template](https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635), pick an offer
 (an RTX 3060 is enough), rent. The template uses the ready-made image `ghcr.io/showf68/hebstt` (code,
-dependencies and official model already inside): the machine only downloads it and starts the service.
+dependencies and model already inside): the machine only downloads it and starts the service.
 Measured 2026-12-14 on a fresh RTX 3060: **service answering 4 minutes after renting**, no install step.
 The secret token is in `/root/STT_AUTH_TOKEN.txt` on the machine (or set `STT_AUTH_TOKEN` in the template);
 the service listens on port `8000` (see the port mapping in the Vast console). Destroy the machine when done.
@@ -92,7 +105,7 @@ docker logs hebstt | grep STT_AUTH_TOKEN     # the generated token (or pass -e S
 
 ```bash
 git clone https://github.com/showf68/hebstt hebstt-src && cd hebstt-src
-bash deploy/install.sh                      # venv + dependencies + official model (~1.6 GB)
+bash deploy/install.sh                      # venv + dependencies + model (~1.6 GB)
 export STT_AUTH_TOKEN="$(openssl rand -hex 32)"
 bash deploy/run_server.sh                   # listens on 127.0.0.1:8000
 # in another shell:
