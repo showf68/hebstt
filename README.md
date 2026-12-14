@@ -4,14 +4,15 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-0b1f3a"></a>
-  <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2"><img alt="Model: ivrit-ai turbo" src="https://img.shields.io/badge/model-ivrit--ai%20turbo-c9a24b"></a>
+  <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><img alt="Model: HebSTT telephone v11" src="https://img.shields.io/badge/model-HebSTT%20telephone%20v11-c9a24b"></a>
   <a href="BENCHMARKS.md"><img alt="RTX 3060: ~100 commands/min, $0.067/h, ~$49/month" src="https://img.shields.io/badge/RTX%203060-~100%20cmd%2Fmin%20%C2%B7%20~%2449%2Fmonth-12294a"></a>
   <a href="https://github.com/showf68/hebstt/pkgs/container/hebstt"><img alt="Ready-made image" src="https://img.shields.io/badge/docker-ghcr.io%2Fshowf68%2Fhebstt-c9a24b"></a>
   <a href="README.he.md"><img alt="Guide in Hebrew" src="https://img.shields.io/badge/guide-Hebrew-c9a24b"></a>
 </p>
 
 <p align="center"><b>Hebrew audio in, Hebrew text out, on a GPU you rent by the hour.</b><br>
-Open-source HTTP service around the official <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2"><code>ivrit-ai/whisper-large-v3-turbo-ct2</code></a> model.</p>
+Open-source HTTP service with our own <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><b>Hebrew telephone model</b></a>, fine-tuned from ivrit.ai's turbo:<br>
+on real phone calls, <b>28 % fewer errors</b> than the official model, <b>2x fewer on short dictations</b>.</p>
 
 <p align="center">
   <a href="README.he.md"><b>📖 מדריך מלא בעברית</b></a> ·
@@ -24,6 +25,19 @@ Open-source HTTP service around the official <a href="https://huggingface.co/ivr
 <p align="center">⭐ <b>Useful to you? <a href="https://github.com/showf68/hebstt">Star the repository</a></b>: it helps other people find it.</p>
 
 ---
+
+## The model: tuned for the telephone
+
+Fine-tuned from [`ivrit-ai/whisper-large-v3-turbo`](https://huggingface.co/ivrit-ai/whisper-large-v3-turbo) on ~75 hours of real Hebrew phone audio (dictations and voice commands), in daily production since 2026-12-12. Character error rate, same audio for both (measured 2026-12-11):
+
+| Test set | Clips | Official ivrit.ai turbo | **HebSTT v11** | Change |
+|---|---:|---:|---:|---:|
+| Real phone dictations, all | 1,374 | 7.33 % | **5.31 %** | **-28 %** |
+| Short dictations (< 5 s) | 63 | 4.96 % | **2.18 %** | **-56 %** |
+| Voice commands | 753 | 6.80 % | **5.37 %** | **-21 %** |
+| ivrit.ai human-judged eval, 8 kHz | 71 | 3.53 % | **3.46 %** | about equal |
+
+Honest reading: the big gains are on telephone audio (our own held-out calls); on ivrit.ai's general reference set the two are about equal. The training audio is private and not published: only the model is. Model card: [showf/hebstt-he-v11-ct2](https://huggingface.co/showf/hebstt-he-v11-ct2). Prefer the official model? Set `STT_MODEL_REPO=ivrit-ai/whisper-large-v3-turbo-ct2` before installing.
 
 ## Why
 
@@ -185,7 +199,7 @@ Every message is read.
 
 ## Licenses
 
-Code: Apache-2.0 (`LICENSE`). Model `ivrit-ai/whisper-large-v3-turbo(-ct2)`: Apache-2.0
+Code: Apache-2.0 (`LICENSE`). Model `showf/hebstt-he-v11-ct2`: Apache-2.0, fine-tuned from `ivrit-ai/whisper-large-v3-turbo`, Apache-2.0
 (checked on its Hugging Face page, 2026-12-13). faster-whisper, CTranslate2, gunicorn: MIT.
 Flask and PyAV: BSD-3-Clause. The NVIDIA CUDA/cuDNN wheels are installed from PyPI under
 NVIDIA's own license and are not redistributed here.

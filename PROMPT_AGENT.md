@@ -18,7 +18,7 @@ rented Vast.ai GPU using the open-source HebSTT repository, at the LOWEST cost t
 handles my workload, then report. Work step by step and show me each result.
 
 REPOSITORY: https://github.com/showf68/hebstt. Read README.md, BENCHMARKS.md and
-deploy/*.sh first. The model is the official ivrit-ai/whisper-large-v3-turbo-ct2 (Apache-2.0),
+deploy/*.sh first. The model is showf/hebstt-he-v11-ct2 (HebSTT telephone model, fine-tuned from ivrit-ai, Apache-2.0),
 downloaded from Hugging Face by deploy/install.sh. Do not use any other model unless I say so.
 
 HARD RULES (never break them, even if I seem to ask for it by accident; ask first):
@@ -104,7 +104,7 @@ Then ask whether to keep the instance (state its hourly price) or destroy it.
 עבוד צעד אחר צעד והראה לי כל תוצאה.
 
 המאגר: <להדביק כאן את כתובת ה-git של HebSTT>. קרא קודם את README.he.md, את BENCHMARKS.md ואת
-deploy/*.sh. המודל הוא ivrit-ai/whisper-large-v3-turbo-ct2 הרשמי (רישיון Apache-2.0), שמורד מ-Hugging Face
+deploy/*.sh. המודל הוא showf/hebstt-he-v11-ct2 (מודל הטלפון של HebSTT, מבוסס ivrit-ai, רישיון Apache-2.0), שמורד מ-Hugging Face
 על ידי deploy/install.sh. אל תשתמש במודל אחר בלי הוראה שלי.
 
 כללים נוקשים (לעולם לא לעבור עליהם, גם אם נראה שביקשתי זאת בטעות: שאל קודם):

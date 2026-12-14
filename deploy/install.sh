@@ -1,14 +1,20 @@
 #!/bin/bash
-# Install HebSTT in HEBSTT_HOME (default: ~/hebstt): venv + dependencies + the OFFICIAL model.
+# Install HebSTT in HEBSTT_HOME (default: ~/hebstt): venv + dependencies + the HebSTT telephone model (v11).
 # Usage: bash deploy/install.sh            (run from the repository root, on the GPU machine)
 # Needs: python3 (3.10+), python3-venv, an NVIDIA driver (nvidia-smi must work), internet access.
 set -euo pipefail
 
 HEBSTT_HOME="${HEBSTT_HOME:-$HOME/hebstt}"
-MODEL_REPO="${STT_MODEL_REPO:-ivrit-ai/whisper-large-v3-turbo-ct2}"
-# Pinned commit of the official repo (published on Hugging Face, verified 2026-12-13).
-# Set STT_MODEL_REVISION=main to follow the latest instead.
-MODEL_REVISION="${STT_MODEL_REVISION:-72ad623a37947395efcc3933132353790e5a12f5}"
+# Default: the HebSTT telephone model v11 (fine-tuned from ivrit-ai/whisper-large-v3-turbo), pinned commit.
+# Official ivrit.ai model instead: STT_MODEL_REPO=ivrit-ai/whisper-large-v3-turbo-ct2 (its own commit is pinned below).
+# Set STT_MODEL_REVISION=main to follow the latest commit of the chosen repo.
+MODEL_REPO="${STT_MODEL_REPO:-showf/hebstt-he-v11-ct2}"
+case "$MODEL_REPO" in
+  showf/hebstt-he-v11-ct2) _pin=507011176dc39bf59b6f14edf3620f270267c937 ;;
+  ivrit-ai/whisper-large-v3-turbo-ct2) _pin=72ad623a37947395efcc3933132353790e5a12f5 ;;
+  *) _pin=main ;;
+esac
+MODEL_REVISION="${STT_MODEL_REVISION:-$_pin}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # HEBSTT_SKIP_GPU_CHECK=1: building the ready-made Docker image (no GPU during "docker build").

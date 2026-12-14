@@ -5,6 +5,8 @@ An empty cell means "not measured", never "probably about X".**
 
 ## 1. Capacity by GPU and price  -  measured 2026-12-13
 
+> Measured with the official ivrit.ai model. The default model is now HebSTT v11, the same architecture and size (turbo, float16, 1.6 GB): speed should be the same, not re-measured yet. Accuracy of v11 vs the official model: see the README ("The model: tuned for the telephone").
+
 **Setup**: one rented Vast.ai machine per GPU (verified hosts, reliability >= 0.95), official
 `ivrit-ai/whisper-large-v3-turbo-ct2`, float16, beam 5, VAD on, **1 gunicorn worker, gthread, 2 threads,
 `num_workers=2`** (the default of this repository). Load generator on the same machine (no network).

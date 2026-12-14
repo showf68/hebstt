@@ -23,7 +23,7 @@ from flask import Flask, jsonify, request
 logger = logging.getLogger("hebstt")
 
 MODEL_PATH = os.environ.get("STT_MODEL_PATH", "./models/whisper-large-v3-turbo-ct2")
-MODEL_NAME = os.environ.get("STT_MODEL_NAME", "").strip() or "ivrit-ai/whisper-large-v3-turbo-ct2"
+MODEL_NAME = os.environ.get("STT_MODEL_NAME", "").strip() or "showf/hebstt-he-v11-ct2"
 AUTH_TOKEN = os.environ.get("STT_AUTH_TOKEN", "").strip()
 # Optional vocabulary hint passed to Whisper as `initial_prompt` (brand names, jargon).
 # A POST field `initial_prompt` overrides it; an explicit empty string disables it.
