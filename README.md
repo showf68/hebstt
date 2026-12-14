@@ -121,6 +121,8 @@ your traffic, finds the cheapest suitable offer, installs, tests, and reports, w
 
 ## API
 
+> **Security:** on Vast (and with plain `docker run`) the port is plain `http`: the token and the audio travel **unencrypted**. Fine for a test; for real traffic put HTTPS in front (Caddy, nginx with a certificate, or a Cloudflare Tunnel) or reach it over a VPN.
+
 | Route | Description |
 |---|---|
 | `GET /health` | Liveness and what real traffic observed. **Never touches the GPU**: it can say `ok` while the GPU is dead. Probe with a real `POST /transcribe`. |
