@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HebSTT · תמלול עברית על כרטיס מסך משלכם</title>
-<meta name="description" content="שירות תמלול עברית בקוד פתוח, על כרטיס מסך מושכר. לחיצה אחת ב-Vast, מודל טלפון משופר על בסיס ivrit.ai, מחירים ויכולת שנמדדו.">
+<title>מודלי AI פתוחים לעברית · HebSTT · HebVoice · HebNikud</title>
+<meta name="description" content="חבילת מודלים פתוחים לעברית על כרטיס מסך משלכם: תמלול טלפוני (HebSTT), הקראה טבעית ב-12+ קולות (HebVoice) וניקוד אוטומטי מוביל (HebNikud v8).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#0b1f3a; --navy-2:#132b4f; --ink:#1b2432; --muted:#566173;
-    --gold:#c9a24b; --gold-soft:#f6eedb; --paper:#f8f6f1; --card:#ffffff; --line:#e6e0d3;
-    --t-title:1.75rem; --t-body:1.0625rem; --t-small:0.875rem;
+    --gold:#c9a24b; --gold-dark:#8a6a24; --gold-soft:#f6eedb; --paper:#f8f6f1; --card:#ffffff; --line:#e6e0d3;
+    --t-title:1.75rem; --t-body:1.05rem; --t-small:0.875rem;
     --r:16px; --shadow:0 1px 2px rgba(11,31,58,.05),0 8px 28px rgba(11,31,58,.07);
   }
   *{box-sizing:border-box}
@@ -20,220 +20,244 @@
   body{margin:0;font-family:Rubik,"Noto Sans Hebrew",system-ui,sans-serif;font-size:var(--t-body);color:var(--ink);background:var(--paper);line-height:1.7}
   a{color:var(--navy);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
   a:hover{color:var(--navy-2)}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
   .num,.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 
-  /* opening */
-  .hero{background:radial-gradient(1200px 500px at 50% 0%,#17345f 0%,var(--navy) 62%);color:#fff;padding:0 0 72px;text-align:center}
-  .hero img{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 78%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 78%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
-  .hero h1{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:clamp(2.4rem,6.2vw,4.6rem);line-height:1.05;margin:6px auto 18px;max-width:16ch}
+  /* top nav */
+  .topbar{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:20}
+  .topbar .inner{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .brand{font-family:Fredoka,Rubik,sans-serif;font-weight:600;color:#fff;text-decoration:none;font-size:1.15rem}
+  .brand em{font-style:normal;color:var(--gold)}
+  .navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--t-small)}
+  .navlinks a{color:#d9e1ec;text-decoration:none;font-weight:500}
+  .navlinks a:hover{color:var(--gold)}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 520px at 50% 0%,#17345f 0%,var(--navy) 64%);color:#fff;padding:0 0 64px;text-align:center}
+  .hero img{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 76%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 76%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+  .hero h1{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:clamp(2.2rem,5.5vw,4.1rem);line-height:1.08;margin:6px auto 16px;max-width:19ch}
   .hero h1 em{font-style:normal;color:var(--gold)}
-  .hero p.intro{color:#d9e1ec;max-width:46ch;margin:0 auto 30px}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--navy);box-shadow:0 10px 30px rgba(201,162,75,.28);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s}
+  .hero p.intro{color:#d9e1ec;max-width:54ch;margin:0 auto 28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--navy);box-shadow:0 10px 28px rgba(201,162,75,.28);transition:transform .18s,box-shadow .18s;margin:5px}
   .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,75,.38);color:var(--navy)}
-  .btn:active{transform:translateY(0)}
-  .hero .btn{margin:6px}
-  #results .note{margin-top:14px;color:var(--muted);font-size:var(--t-small)}
-  #results table td:last-child{color:var(--navy)}
   .btn2{background:transparent;color:#fff;border:2px solid var(--gold);box-shadow:none}
   .btn2:hover{color:#fff;background:rgba(201,162,75,.15)}
-  .hero .alt{margin-top:18px;font-size:var(--t-small);color:#b9c4d4}
-  .hero .alt a{color:#fff}
-  .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:34px;font-size:var(--t-small);color:#c8d2e0}
+  .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:26px;font-size:var(--t-small);color:#c8d2e0}
   .proof b{color:#fff;font-weight:500}
 
-  /* sections */
-  section{padding:64px 0}
+  /* catalog grid */
+  section{padding:56px 0}
   section+section{border-top:1px solid var(--line)}
   h2{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:var(--t-title);color:var(--navy);margin:0 0 6px;line-height:1.25}
-  .sub{color:var(--muted);margin:0 0 28px;max-width:65ch}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:68ch}
 
-  /* one click */
-  .oneclick{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
-  .step{position:relative;padding-top:52px}
-  .step::before{counter-increment:s;content:counter(s);position:absolute;top:0;inset-inline-start:0;width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:Fredoka,sans-serif;font-weight:600}
-  .step h3{font-size:var(--t-body);font-weight:700;margin:0 0 4px;color:var(--navy)}
-  .step p{margin:0;color:var(--muted)}
-  .oneclick .foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:22px}
-  .oneclick .foot p{margin:0;color:var(--muted);font-size:var(--t-small)}
-  .oneclick .foot a{font-weight:700}
+  .models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .mcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .mcard.featured{border-color:var(--gold);background:linear-gradient(180deg,#fff 0%,#fdfaf2 100%)}
+  .badge{display:inline-block;width:max-content;background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:0.78rem;font-weight:600;margin-bottom:12px}
+  .badge.new{background:var(--gold);color:var(--navy)}
+  .mcard h3{font-family:Fredoka,Rubik,sans-serif;font-size:1.35rem;color:var(--navy);margin:0 0 6px}
+  .mcard p{margin:0 0 14px;color:var(--muted);font-size:0.96rem;flex:1}
+  .mcard ul{margin:0 0 18px;padding:0 18px 0 0;font-size:0.9rem;color:var(--ink)}
+  .mcard ul li{margin-bottom:4px}
+  .mcard .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .mbtn{display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;font-size:0.85rem;font-weight:600;text-decoration:none;background:var(--navy);color:#fff}
+  .mbtn:hover{background:var(--navy-2);color:#fff}
+  .mbtn.soft{background:var(--gold-soft);color:var(--navy);border:1px solid #e3cf9a}
+  .mbtn.soft:hover{background:#efe2be}
 
-  /* prices */
+  .soon{margin-top:20px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .soon p{margin:0;color:var(--muted);font-size:0.95rem}
+  .soon b{color:var(--navy)}
+
+  /* tables & code */
   .tbl{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-  table{width:100%;border-collapse:collapse;min-width:620px}
-  th,td{padding:15px 18px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  table{width:100%;border-collapse:collapse;min-width:580px}
+  th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
   th{background:var(--navy);color:#fff;font-weight:500}
   tr:last-child td{border-bottom:0}
   tr.best td{background:var(--gold-soft)}
   td.big{font-weight:700;color:var(--navy)}
-  .tag{display:inline-block;background:var(--navy);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:var(--t-small);font-weight:500;margin-inline-start:8px}
-  .note{color:var(--muted);font-size:var(--t-small);margin:14px 0 0;max-width:80ch}
+  .tag{display:inline-block;background:var(--navy);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:0.8rem;font-weight:500;margin-inline-start:6px}
+  .note{color:var(--muted);font-size:var(--t-small);margin:14px 0 0;max-width:82ch}
 
-  /* three ways */
-  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .way{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-  .way:hover{border-color:var(--gold);transform:translateY(-2px)}
-  .way h3{font-size:var(--t-body);font-weight:700;color:var(--navy);margin:0 0 6px}
-  .way p{margin:0 0 16px;color:var(--muted);flex:1}
-  .way a{font-weight:500}
-
-  /* api */
-  .api{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
-  pre{direction:ltr;text-align:left;margin:0;background:var(--navy);color:#e8edf5;border-radius:var(--r);padding:20px 22px;overflow-x:auto;font-size:var(--t-small);line-height:1.7}
+  .api{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:start}
+  pre{direction:ltr;text-align:left;margin:0;background:var(--navy);color:#e8edf5;border-radius:var(--r);padding:18px 20px;overflow-x:auto;font-size:var(--t-small);line-height:1.65}
   pre .k{color:var(--gold)}
   code{direction:ltr;unicode-bidi:isolate;white-space:nowrap;background:#efe9dc;padding:1px 7px;border-radius:6px;font-size:var(--t-small)}
   ul.clean{list-style:none;padding:0;margin:0}
   ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
   ul.clean li:last-child{border-bottom:0}
 
-  /* facts */
-  .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px}
-  .facts div{padding-inline-start:16px;border-inline-start:3px solid var(--gold)}
-  .facts b{color:var(--navy)}
-
   .join{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;text-align:center}
-  .join .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;color:var(--navy);background:var(--paper);transition:border-color .2s,transform .2s}
-  .pill:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .join .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;color:var(--navy);background:var(--paper)}
+  .pill:hover{border-color:var(--gold)}
   .pill.star{background:var(--navy);color:#fff;border-color:var(--navy)}
   .pill.star:hover{color:#fff}
-  .join p{margin:0 auto;color:var(--muted);max-width:60ch}
-  footer{background:var(--navy);color:#b9c4d4;padding:36px 0 44px;font-size:var(--t-small)}
+  footer{background:var(--navy);color:#b9c4d4;padding:34px 0 42px;font-size:var(--t-small)}
   footer a{color:#fff}
 
-  @media (max-width:820px){
-    .oneclick,.ways,.api,.facts{grid-template-columns:1fr}
-    .oneclick{padding:24px}
-    section{padding:48px 0}
-  }
-  @media (max-width:560px){
-    pre{font-size:12px;padding:16px}
-    table{min-width:0}
-    th,td{padding:12px 10px;white-space:normal}
-    th:nth-child(5),td:nth-child(5){display:none}
-    .tag{display:block;width:max-content;margin:4px 0 0}
-  }
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media (max-width:900px){.models-grid,.api{grid-template-columns:1fr}}
+  @media (max-width:560px){pre{font-size:12px;padding:14px}table{min-width:0}th,td{padding:11px 9px;white-space:normal}}
 </style>
 </head>
 <body>
+<nav class="topbar">
+  <div class="inner">
+    <a class="brand" href="#">מודלי AI <em>לעברית</em></a>
+    <div class="navlinks">
+      <a href="#models">המודלים</a>
+      <a href="#hebnikud">HebNikud v8</a>
+      <a href="#hebvoice">HebVoice TTS</a>
+      <a href="#hebstt">HebSTT</a>
+      <a href="#join">קהילה ו-GitHub</a>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
   <img src="banner.jpg" alt="" width="1600" height="500">
   <div class="wrap">
-    <h1>תמלול עברית על <em>כרטיס מסך משלכם</em></h1>
-    <p class="intro">שולחים קובץ שמע, מקבלים טקסט. קוד פתוח, מודל משלנו שאומן על שיחות טלפון אמיתיות: <b>28% פחות שגיאות</b> מהמודל הרשמי של ivrit.ai, ו<b>פי 2 פחות</b> בהכתבות קצרות. מחיר קבוע לשעה במקום תשלום לפי דקה.</p>
-    <a class="btn" href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">הפעלה בלחיצה אחת</a>
-    <a class="btn btn2" href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb">לנסות עכשיו בחינם</a>
-    <p class="alt">הניסיון החינמי רץ ב-Google Colab: צריך רק חשבון Google.<br>או <a href="https://github.com/showf68/hebstt/blob/main/README.he.md">המדריך המלא בעברית</a> · <a href="https://github.com/showf68/hebstt">הקוד</a></p>
+    <h1>מודלי בינה מלאכותית פתוחים <em>לעברית</em></h1>
+    <p class="intro">סט כלים מלא בקוד פתוח להפעלה על כרטיס מסך משלכם: <b>תמלול שיחות טלפון (STT)</b>, <b>הקראה טבעית ב-12+ קולות (TTS)</b>, ו<b>ניקוד והגייה אוטומטית (Nikud/G2P)</b> — מוכן ללחיצה אחת, עם ניסיון חינמי ב-Colab.</p>
+    <a class="btn" href="#models">לכל המודלים</a>
+    <a class="btn btn2" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">לנסות הקראה וניקוד בחינם</a>
+    <a class="btn btn2" href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb">לנסות תמלול בחינם</a>
     <div class="proof">
-      <span>מ-<b class="num">$0.067</b> לשעה, כ-<b class="num">$49</b> לחודש</span>
-      <span>כ-<b>100</b> פקודות קוליות בדקה</span>
-      <span>מילה אחת ב-<b class="num">0.55</b> שניות</span>
+      <span><b>3</b> מודלים חיים בקוד פתוח</span>
+      <span>רישיונות <b>MIT / Apache-2.0</b></span>
+      <span>הפעלה ב-<b>Docker</b>, <b>Colab</b> ו-<b>Vast.ai</b></span>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section id="results">
-    <h2>מודל שאומן על שיחות טלפון אמיתיות</h2>
-    <p class="sub">אותן הקלטות לשני המודלים, שיעור שגיאות באותיות (נמדד ב-11 בדצמבר 2026, על שיחות שלא שימשו לאימון).</p>
+  <section id="models">
+    <h2>קטלוג המודלים הפתוחים לעברית</h2>
+    <p class="sub">כל מודל מגיע עם קוד פתוח, מדריך מלא, דמו חינמי ב-Google Colab, ותמונת Docker מוכנה להרצה בייצור.</p>
+    <div class="models-grid">
+      <article class="mcard featured">
+        <span class="badge new">חדש · מקום #1</span>
+        <h3>HebNikud v8 (ניקוד / G2P)</h3>
+        <p>מודל המרת טקסט עברי לא מנוקד לפונמות IPA מדויקות כולל הטעמה — מצטיין בעברית יומיומית, הומוגרפים (לספר/ספר, שמן), תורה והלכה.</p>
+        <ul>
+          <li><b>MILIM-Bench:</b> <span class="num">71.8%</span> (מנצח את RenikudPlus)</li>
+          <li><b>gt.tsv:</b> <span class="num">10.05%</span> WER · <span class="num">31.2%</span> מושלם</li>
+          <li><b>תורה/הלכה/טלפוניה:</b> <span class="num">15%</span> פחות שגיאות</li>
+          <li>זמין ב-ONNX FP16 (612MB) ו-INT8 ל-CPU</li>
+        </ul>
+        <div class="links">
+          <a class="mbtn" href="https://huggingface.co/showf/hebnikud-v8">Hugging Face</a>
+          <a class="mbtn soft" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">נסו ב-Colab</a>
+        </div>
+      </article>
+
+      <article class="mcard featured">
+        <span class="badge new">חדש · 12+ קולות MIT</span>
+        <h3>HebVoice (הקראה · TTS)</h3>
+        <p>שרת הקראת עברית מהיר על בסיס BlueV3 + HebNikud v8 מובנה + <b>Jonathan Pro</b> ו-12 קולות מקוריים ברישיון MIT (ללא שכפול קול אנושי).</p>
+        <ul>
+          <li><b>פי 40 מזמן אמת</b> על GPU (~110ms למשפט)</li>
+          <li>תמיכה ב-<b>FLAC 8kHz</b> לטלפוניה ו-WAV 44.1kHz</li>
+          <li>API מאובטח: <code>/tts</code>, <code>/nikud</code> ו-<code>/voices</code></li>
+          <li>כולל טיפול בקיצורים, מספרים וניקוד חלקי</li>
+        </ul>
+        <div class="links">
+          <a class="mbtn" href="https://github.com/showf68/hebvoice">GitHub</a>
+          <a class="mbtn soft" href="https://huggingface.co/showf/hebvoice">קולות HF</a>
+          <a class="mbtn soft" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">Colab</a>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <span class="badge">תמלול טלפוני · Apache-2.0</span>
+        <h3>HebSTT (תמלול · STT)</h3>
+        <p>מודל תמלול עברית משופר על בסיס ivrit.ai Whisper turbo, מותאם במיוחד לשיחות טלפון והכתבות קצרות — 28% פחות שגיאות מהמודל הרשמי.</p>
+        <ul>
+          <li><b>הכתבות בטלפון:</b> 28% פחות שגיאות (5.31% vs 7.33%)</li>
+          <li><b>הכתבות קצרות (&lt;5s):</b> יותר מפי 2 פחות שגיאות</li>
+          <li>כ-100 פקודות בדקה על RTX 3060 (~$49/חודש)</li>
+          <li>לחיצה אחת ב-Vast.ai או תמונת Docker</li>
+        </ul>
+        <div class="links">
+          <a class="mbtn" href="https://github.com/showf68/hebstt">GitHub</a>
+          <a class="mbtn soft" href="https://huggingface.co/showf/hebstt-he-v11-ct2">Hugging Face</a>
+          <a class="mbtn soft" href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">Vast 1-Click</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="soon">
+      <p><b>בקרוב בפורטל:</b> מודלים פתוחים נוספים לעברית (שיפור קולות, תמלול וכלים נוספים). יש לכם רעיון או בקשה? פתחו דיון ב-GitHub.</p>
+      <a class="mbtn soft" href="https://github.com/showf68/hebvoice/discussions">הציעו מודל חדש</a>
+    </div>
+  </section>
+
+  <section id="hebnikud">
+    <h2>HebNikud v8 — תוצאות מדודות על 4 מבחנים רשמיים</h2>
+    <p class="sub">כל המדדים נמדדו על אותם קבצי בדיקה סגורים (ללא שום דליפת מידע באימון וללא שום נתוני לקוחות). רישיון Apache-2.0, תואם 100% להחלפה ישירה של RenikudPlus.</p>
     <div class="tbl">
       <table>
-        <thead><tr><th>מבחן</th><th>ivrit.ai (רשמי)</th><th>המודל שלנו</th><th>שינוי</th></tr></thead>
+        <thead><tr><th>מודל</th><th>MILIM-Bench (1,653)</th><th>gt.tsv PER / WER</th><th>gt.tsv מושלם</th><th>תורה/הלכה/טלפוניה WER</th><th>מבחן שמיעה (48) WER</th></tr></thead>
+        <tbody>
+          <tr><td>RenikudPlus (רשמי)</td><td class="num">70.9%</td><td class="num">2.14% / 10.20%</td><td class="num">30.0%</td><td class="num">18.16%</td><td class="num">12.92%</td></tr>
+          <tr class="best"><td class="big">HebNikud v8 <span class="tag">מוביל</span></td><td class="big num">71.8%</td><td class="big num">2.13% / 10.05%</td><td class="big num">31.2%</td><td class="big num">15.48%</td><td class="big num">8.85%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">המודל מתקן הומוגרפים קשים כמו <bdi dir="rtl">«הלכתי לספר וקראתי ספר»</bdi>, <bdi dir="rtl">«שמן זית / גבינה שמן מדי»</bdi>, מילות תפילה והלכה (<bdi dir="rtl">«שהכל נהיה בדברו בשבת וביום טוב»</bdi>) והוראות טלפוניות (<bdi dir="rtl">«הקישו / ואז המתן»</bdi>). הורדה: <a href="https://huggingface.co/showf/hebnikud-v8"><code>showf/hebnikud-v8</code></a>.</p>
+  </section>
+
+  <section id="hebvoice">
+    <h2>HebVoice — שרת הקראה וניקוד בפקודה אחת</h2>
+    <p class="sub">תמונת Docker מוכנה עם BlueV3 + HebNikud v8 + 12 קולות מקוריים ברישיון MIT (כולל Jonathan Pro). רץ על כל כרטיס NVIDIA (מ-8GB VRAM).</p>
+    <div class="api">
+      <ul class="clean">
+        <li><code>POST /tts</code> — מחזיר שמע WAV או FLAC (8/16/24/44.1 kHz) עם בחירת קול ומהירות.</li>
+        <li><code>POST /nikud</code> — מחזיר את הפונמות המדויקות של <b>HebNikud v8</b> ב-JSON.</li>
+        <li><code>GET /voices</code> — רשימת כל הקולות הטעונים (<code>jonathan_pro_dp</code>, <code>noa_douce</code>, <code>maya_studio</code>, <code>daniel_pro</code> ועוד).</li>
+        <li><a href="https://github.com/showf68/hebvoice/blob/main/README.he.md">המדריך המלא בעברית ל-HebVoice</a> · <a href="https://github.com/showf68/hebvoice/blob/main/PROMPT_AGENT.md">הנחיה לסוכן AI</a></li>
+      </ul>
+<pre><span class="k">docker run</span> -d --gpus all -p 8000:8000 \
+  -e HEBVOICE_AUTH_TOKEN="my-secret" \
+  ghcr.io/showf68/hebvoice:latest
+
+<span class="k">curl</span> -H "Authorization: Bearer my-secret" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"<bdi dir="rtl">שלום וברוכים הבאים!</bdi>",
+       "voice":"jonathan_pro_dp"}' \
+  http://localhost:8000/tts -o hello.wav</pre>
+    </div>
+  </section>
+
+  <section id="hebstt">
+    <h2>HebSTT — תמלול עברית לשיחות טלפון</h2>
+    <p class="sub">מדידה על שיחות טלפון אמיתיות שלא שימשו לאימון (שיעור שגיאות באותיות — נמוך יותר = טוב יותר).</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>מבחן</th><th>ivrit.ai (רשמי)</th><th>HebSTT v11</th><th>שיפור</th></tr></thead>
         <tbody>
           <tr class="best"><td><b>כל ההכתבות בטלפון</b></td><td class="num">7.33%</td><td class="num"><b>5.31%</b></td><td><b>28% פחות שגיאות</b></td></tr>
           <tr><td>הכתבות קצרות (עד 5 שניות)</td><td class="num">4.96%</td><td class="num"><b>2.18%</b></td><td><b>יותר מפי 2 פחות</b></td></tr>
           <tr><td>פקודות קוליות</td><td class="num">6.80%</td><td class="num"><b>5.37%</b></td><td>21% פחות</td></tr>
-          <tr><td>מבחן הייחוס של ivrit.ai</td><td class="num">3.53%</td><td class="num">3.46%</td><td>כמעט שווה</td></tr>
+          <tr><td>מבחן הייחוס של ivrit.ai</td><td class="num">3.53%</td><td class="num">3.46%</td><td>שווה/טוב יותר</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">ביושר: השיפור הגדול הוא בשמע טלפוני. ההקלטות שעליהן אומן המודל פרטיות ולא פורסמו, רק המודל עצמו פורסם: <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><code>showf/hebstt-he-v11-ct2</code></a>.</p>
+    <p class="note">מדריך מלא בעברית: <a href="https://github.com/showf68/hebstt/blob/main/README.he.md">HebSTT README.he.md</a> · <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">הפעלה בלחיצה אחת ב-Vast.ai</a> (מ-$0.067 לשעה, כ-$49 לחודש).</p>
   </section>
 
-  <section id="oneclick">
-    <h2>לחיצה אחת, ובלי להתקין כלום</h2>
-    <p class="sub">התבנית ב-Vast משתמשת בתמונה מוכנה שכבר כוללת את הקוד ואת המודל. המכונה רק טוענת אותה, והשירות עולה לבד.</p>
-    <div class="oneclick">
-      <div class="step"><h3>פותחים את התבנית</h3><p>נכנסים ל-Vast (או נרשמים) דרך הכפתור למעלה.</p></div>
-      <div class="step"><h3>בוחרים כרטיס</h3><p>RTX 3060 מספיק. לוחצים על שכירה.</p></div>
-      <div class="step"><h3>השירות עובד</h3><p>המפתח הסודי בקובץ <code>/root/STT_AUTH_TOKEN.txt</code>, והשירות מאזין בפתחה <code>8000</code>.</p></div>
-      <div class="foot">
-        <p>בסוף השימוש מוחקים את המכונה, ומפסיקים לשלם.</p>
-        <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">לתבנית ב-Vast</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="prices">
-    <h2>כמה זה עולה, וכמה זה מחזיק</h2>
-    <p class="sub">נמדד ב-13 בדצמבר 2026. פקודות קוליות של 3 עד 7 שניות, 95% מהתשובות בפחות מ-3 שניות.</p>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>כרטיס</th><th>לשעה</th><th>לחודש, פועל כל הזמן</th><th>פקודות בדקה</th><th>עלות ל-1000 פקודות</th></tr></thead>
-        <tbody>
-          <tr class="best"><td class="big">RTX 3060 <span class="tag">הכי משתלם</span></td><td class="num">$0.067</td><td class="big">כ-<span class="num">$49</span></td><td>כ-100</td><td class="num">$0.011</td></tr>
-          <tr><td class="big">RTX 3090</td><td class="num">$0.196</td><td class="big">כ-<span class="num">$143</span></td><td>כ-225</td><td class="num">$0.015</td></tr>
-          <tr><td class="big">RTX 4090</td><td class="num">$0.348</td><td class="big">כ-<span class="num">$254</span></td><td>כ-240</td><td class="num">$0.024</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">חודש = 730 שעות, לפי המחיר ששולם ביום המדידה. המחירים ב-Vast משתנים כל הזמן, ומכונה שמכבים כשלא צריך עולה פחות. כרטיס 4090 משתלם רק להקלטות ארוכות. השיטה והמספרים הגולמיים: <a href="https://github.com/showf68/hebstt/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>.</p>
-  </section>
-
-  <section id="ways">
-    <h2>שלוש דרכים להתחיל</h2>
-    <p class="sub">בחרו את מה שנוח לכם.</p>
-    <div class="ways">
-      <div class="way"><h3>לנסות בחינם, עכשיו</h3><p>מחברת Google Colab: מדברים במיקרופון ורואים את הטקסט, על כרטיס מסך חינמי של Google. צריך רק חשבון Google.</p><a href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb">לניסיון</a></div>
-      <div class="way"><h3>צעד אחר צעד</h3><p>מדריך בעברית למי שלא שכר אף פעם כרטיס מסך: שכירה, התקנה, בדיקה, אבטחה וכיבוי. עובד על כל מחשב עם כרטיס של אנבידיה.</p><a href="https://github.com/showf68/hebstt/blob/main/README.he.md">למדריך</a></div>
-      <div class="way"><h3>סוכן בינה מלאכותית</h3><p>מדביקים הנחיה מוכנה, והסוכן מוצא את ההצעה הזולה, מתקין, בודק ומחשב את הגודל הנכון לפי התקציב שאישרתם.</p><a href="https://github.com/showf68/hebstt/blob/main/PROMPT_AGENT.md">להנחיה</a></div>
-    </div>
-  </section>
-
-  <section id="api">
-    <h2>איך שולחים קובץ</h2>
-    <p class="sub">בקשה אחת, ותשובה עם הטקסט, החלקים וציון ביטחון.</p>
-    <div class="api">
-      <ul class="clean">
-        <li><code>POST /transcribe</code> עם השדה <code>audio</code>, והמפתח בכותרת <code>Authorization</code>.</li>
-        <li>שדה רשות <code>initial_prompt</code>: מילים מהתחום שלכם.</li>
-        <li><code>GET /health</code> לא נוגע בכרטיס: בודקים עם תמלול אמיתי.</li>
-      </ul>
-<pre><span class="k">curl</span> \
-  -H "Authorization: Bearer $TOKEN" \
-  -F audio=@sample.wav \
-  http://IP:PORT/transcribe
-
-{"text": "<bdi dir="rtl">שלום, מה שלומך?</bdi>",
- "rtf": 0.03,
- "confidence": {
-   "avg_logprob_mean": -0.12}}</pre>
-    </div>
-  </section>
-
-  <section id="facts">
-    <h2>מה חשוב לדעת</h2>
-    <p class="sub">בלי הבטחות: רק מה שנבדק.</p>
-    <div class="facts">
-      <div><b>המודל.</b> <a href="https://huggingface.co/showf/hebstt-he-v11-ct2"><code>showf/hebstt-he-v11-ct2</code></a>, אומן על בסיס המודל של <span class="ltr">ivrit.ai</span> על כ-75 שעות של שיחות טלפון, רישיון <span class="ltr">Apache-2.0</span>. ההקלטות עצמן פרטיות ולא פורסמו.</div>
-      <div><b>אבטחה.</b> השירות מסרב לעלות לרשת בלי מפתח סודי, ובלי מפתח הבקשה נדחית.</div>
-      <div><b>יציבות.</b> הפעלה מחדש אוטומטית כשהכרטיס נתקע, ושמירה על זיכרון הכרטיס.</div>
-      <div><b>פרטיות.</b> השמע עובר רק למכונה ששכרתם.</div>
-      <div><b>נבדק מקצה לקצה</b> על מכונות חדשות: מילה אחת ב-<span class="num">0.55</span> שניות, משפט ב-<span class="num">0.39</span>, ועם התמונה המוכנה השירות ענה 4 דקות אחרי השכירה (14 בדצמבר 2026).</div>
-      <div><b>מה הוא לא עושה.</b> לא מתרגם, לא מזהה שפה, ולא מתאים לאידיש.</div>
-    </div>
-  </section>
   <section id="join">
     <div class="join">
-      <h2>אהבתם את הפרויקט? תנו לו כוכב</h2>
-      <p>כוכב ב-GitHub עוזר לאחרים למצוא אותו. ואפשר לעזור לשפר: לספר על תקלה, להציע רעיון, לשתף מדידה מהכרטיס שלכם, או לשלוח הצעת שינוי לקוד. כל הודעה נקראת.</p>
+      <h2>אהבתם את המודלים? תנו כוכב ב-GitHub</h2>
+      <p>כוכבים עוזרים למפתחים נוספים בישראל ובעולם למצוא כלים פתוחים איכותיים לעברית. מצאתם מילה שלא נהגית נכון או רעיון למודל חדש? כתבו לנו.</p>
       <div class="row">
-        <a class="pill star" href="https://github.com/showf68/hebstt">★ כוכב ב-GitHub</a>
-        <a class="pill" href="https://github.com/showf68/hebstt/discussions">שאלות ורעיונות</a>
-        <a class="pill" href="https://github.com/showf68/hebstt/issues/new/choose">לדווח על תקלה</a>
-        <a class="pill" href="https://github.com/showf68/hebstt/blob/main/CONTRIBUTING.md">לשלוח הצעת שינוי</a>
-        <a class="pill" href="https://huggingface.co/spaces/showf/hebstt/discussions">לכתוב לנו כאן</a>
+        <a class="pill star" href="https://github.com/showf68/hebvoice">★ HebVoice ב-GitHub</a>
+        <a class="pill star" href="https://github.com/showf68/hebstt">★ HebSTT ב-GitHub</a>
+        <a class="pill" href="https://huggingface.co/showf">כל המודלים ב-Hugging Face</a>
+        <a class="pill" href="https://github.com/showf68/hebvoice/discussions">שאלות ורעיונות</a>
       </div>
     </div>
   </section>
@@ -241,8 +265,8 @@
 
 <footer>
   <div class="wrap">
-    HebSTT · קוד פתוח ברישיון Apache-2.0 · <a href="https://github.com/showf68/hebstt">github.com/showf68/hebstt</a><br>
-    הקישורים ל-Vast כוללים קוד הפניה: אם תירשמו דרכם, מי שפרסם את הפרויקט מקבל זיכוי קטן מ-Vast, בלי שתשלמו יותר. אפשר גם להיכנס ישירות לאתר של Vast.
+    מודלי AI פתוחים לעברית · HebSTT · HebVoice · HebNikud · <a href="https://github.com/showf68">github.com/showf68</a> · <a href="https://huggingface.co/showf">huggingface.co/showf</a><br>
+    הקישורים ל-Vast כוללים קוד הפניה: אם תירשמו דרכם, בעל הפרויקט מקבל זיכוי קטן מ-Vast בלי שתשלמו יותר. אפשר גם להיכנס ישירות ל-Vast.
   </div>
 </footer>
 </body>
