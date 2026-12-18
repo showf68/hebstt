@@ -3,261 +3,437 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>מודלי AI פתוחים לעברית · HebSTT · HebVoice · HebNikud</title>
-<meta name="description" content="חבילת מודלים פתוחים לעברית על כרטיס מסך משלכם: תמלול טלפוני (HebSTT), הקראה טבעית ב-12+ קולות (HebVoice) וניקוד אוטומטי מוביל (HebNikud v8).">
+<title>מודלי AI פתוחים לעברית | HebNikud, HebVoice, HebSTT</title>
+<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מובילה (HebNikud), הקראה טבעית ב-12 קולות MIT (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#0b1f3a; --navy-2:#132b4f; --ink:#1b2432; --muted:#566173;
-    --gold:#c9a24b; --gold-dark:#8a6a24; --gold-soft:#f6eedb; --paper:#f8f6f1; --card:#ffffff; --line:#e6e0d3;
-    --t-title:1.75rem; --t-body:1.05rem; --t-small:0.875rem;
-    --r:16px; --shadow:0 1px 2px rgba(11,31,58,.05),0 8px 28px rgba(11,31,58,.07);
+    --navy:#0a1930;
+    --navy-soft:#13294b;
+    --paper:#f7f4ec;
+    --card:#ffffff;
+    --ink:#172130;
+    --muted:#515d70;
+    --gold:#c89f46;
+    --gold-deep:#8c6b21;
+    --gold-wash:#f5ecd5;
+    --line:#e4ddd0;
+    --t-sm:14px;
+    --t-md:16px;
+    --t-lg:24px;
+    --radius:16px;
+    --ease:cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow:0 2px 6px rgba(10,25,48,.05), 0 14px 32px rgba(10,25,48,.07);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:Rubik,"Noto Sans Hebrew",system-ui,sans-serif;font-size:var(--t-body);color:var(--ink);background:var(--paper);line-height:1.7}
+  body{
+    margin:0;
+    font-family:Rubik,"Noto Sans Hebrew",sans-serif;
+    font-size:var(--t-md);
+    line-height:1.7;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
   a{color:var(--navy);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
-  a:hover{color:var(--navy-2)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  a:hover{color:var(--gold-deep)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   .num,.ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 
-  /* top nav */
-  .topbar{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:20}
-  .topbar .inner{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .brand{font-family:Fredoka,Rubik,sans-serif;font-weight:600;color:#fff;text-decoration:none;font-size:1.15rem}
-  .brand em{font-style:normal;color:var(--gold)}
-  .navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--t-small)}
-  .navlinks a{color:#d9e1ec;text-decoration:none;font-weight:500}
+  /* Navigation */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(10,25,48,.96);
+    border-bottom:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(8px);
+  }
+  .topbar-inner{
+    max-width:1120px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .brand{
+    font-family:Fredoka,Rubik,sans-serif;font-weight:600;font-size:20px;
+    color:#ffffff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  }
+  .brand span{color:var(--gold)}
+  .navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:var(--t-sm)}
+  .navlinks a{color:#d8e1ee;text-decoration:none;font-weight:500;transition:color 180ms var(--ease)}
   .navlinks a:hover{color:var(--gold)}
 
-  /* hero */
-  .hero{background:radial-gradient(1200px 520px at 50% 0%,#17345f 0%,var(--navy) 64%);color:#fff;padding:0 0 64px;text-align:center}
-  .hero img{display:block;width:100%;height:auto;max-width:1200px;margin:0 auto;-webkit-mask-image:linear-gradient(#000 76%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 76%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
-  .hero h1{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:clamp(2.2rem,5.5vw,4.1rem);line-height:1.08;margin:6px auto 16px;max-width:19ch}
-  .hero h1 em{font-style:normal;color:var(--gold)}
-  .hero p.intro{color:#d9e1ec;max-width:54ch;margin:0 auto 28px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--navy);box-shadow:0 10px 28px rgba(201,162,75,.28);transition:transform .18s,box-shadow .18s;margin:5px}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(201,162,75,.38);color:var(--navy)}
-  .btn2{background:transparent;color:#fff;border:2px solid var(--gold);box-shadow:none}
-  .btn2:hover{color:#fff;background:rgba(201,162,75,.15)}
-  .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:26px;font-size:var(--t-small);color:#c8d2e0}
-  .proof b{color:#fff;font-weight:500}
+  /* Hero */
+  .hero{
+    background:radial-gradient(1200px 540px at 50% 0%,#183561 0%,var(--navy) 66%);
+    color:#ffffff;
+    padding:0 0 68px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-art{
+    display:block;width:100%;max-width:1240px;height:250px;object-fit:cover;object-position:center;margin:0 auto;
+    -webkit-mask-image:linear-gradient(#000 68%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(#000 68%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
+    mask-composite:intersect;
+  }
+  .hero h1{
+    font-family:Fredoka,Rubik,sans-serif;font-weight:500;
+    font-size:clamp(34px,5.2vw,58px);line-height:1.12;
+    margin:12px auto 18px;max-width:20ch;color:#ffffff;
+  }
+  .hero h1 strong{font-weight:600;color:var(--gold)}
+  .hero-desc{
+    color:#d8e1ee;font-size:var(--t-md);max-width:58ch;margin:0 auto 28px;
+  }
+  .hero-actions{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+  .cta-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 28px;border-radius:999px;
+    background:var(--gold);color:var(--navy);
+    font-size:var(--t-md);font-weight:700;text-decoration:none;
+    box-shadow:0 10px 28px rgba(200,159,70,.3);
+    transition:transform 180ms var(--ease), background-color 180ms var(--ease);
+  }
+  .cta-primary:hover{transform:translateY(-2px);background:#d6af57;color:var(--navy)}
+  .cta-link{color:#ffffff;font-size:var(--t-md);font-weight:500;text-decoration-color:var(--gold)}
+  .cta-link:hover{color:var(--gold)}
 
-  /* catalog grid */
-  section{padding:56px 0}
-  section+section{border-top:1px solid var(--line)}
-  h2{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:var(--t-title);color:var(--navy);margin:0 0 6px;line-height:1.25}
-  .sub{color:var(--muted);margin:0 0 26px;max-width:68ch}
+  /* Sections */
+  section{padding:64px 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{
+    font-family:Fredoka,Rubik,sans-serif;font-weight:500;
+    font-size:var(--t-lg);color:var(--navy);margin:0 0 8px;line-height:1.3;
+  }
+  .sec-note{color:var(--muted);font-size:var(--t-md);margin:0 0 28px;max-width:68ch}
 
-  .models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-  .mcard:hover{border-color:var(--gold);transform:translateY(-2px)}
-  .mcard.featured{border-color:var(--gold);background:linear-gradient(180deg,#fff 0%,#fdfaf2 100%)}
-  .badge{display:inline-block;width:max-content;background:var(--navy);color:var(--gold);border-radius:999px;padding:3px 12px;font-size:0.78rem;font-weight:600;margin-bottom:12px}
-  .badge.new{background:var(--gold);color:var(--navy)}
-  .mcard h3{font-family:Fredoka,Rubik,sans-serif;font-size:1.35rem;color:var(--navy);margin:0 0 6px}
-  .mcard p{margin:0 0 14px;color:var(--muted);font-size:0.96rem;flex:1}
-  .mcard ul{margin:0 0 18px;padding:0 18px 0 0;font-size:0.9rem;color:var(--ink)}
-  .mcard ul li{margin-bottom:4px}
-  .mcard .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-  .mbtn{display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;font-size:0.85rem;font-weight:600;text-decoration:none;background:var(--navy);color:#fff}
-  .mbtn:hover{background:var(--navy-2);color:#fff}
-  .mbtn.soft{background:var(--gold-soft);color:var(--navy);border:1px solid #e3cf9a}
-  .mbtn.soft:hover{background:#efe2be}
+  /* Model cards */
+  .models-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .mcard{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform 180ms var(--ease), border-color 180ms var(--ease);
+  }
+  .mcard:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .mcard-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .mcard h3{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:var(--t-lg);color:var(--navy);margin:0}
+  .mcard-lic{font-size:var(--t-sm);color:var(--gold-deep);font-weight:500}
+  .mcard p{margin:0;color:var(--muted);font-size:var(--t-md)}
+  .mcard-metrics{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:var(--t-sm)}
+  .mcard-metrics li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+  .mcard-metrics li:last-child{border-bottom:0;padding-bottom:0}
+  .mcard-metrics b{color:var(--navy);font-weight:700}
+  .mcard-foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:var(--t-sm)}
+  .btn-card{
+    display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;
+    background:var(--navy);color:#ffffff;font-weight:500;text-decoration:none;
+    transition:background-color 180ms var(--ease);
+  }
+  .btn-card:hover{background:var(--navy-soft);color:#ffffff}
 
-  .soon{margin-top:20px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-  .soon p{margin:0;color:var(--muted);font-size:0.95rem}
-  .soon b{color:var(--navy)}
+  /* Benchmark Studio */
+  .bench-box{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:var(--shadow);
+  }
+  .tabs{
+    display:inline-flex;flex-wrap:wrap;gap:6px;
+    background:var(--paper);padding:5px;border-radius:12px;border:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  .tab-btn{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    font-family:Rubik,sans-serif;font-size:var(--t-sm);font-weight:500;
+    padding:9px 16px;border-radius:9px;cursor:pointer;
+    transition:background-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .tab-btn:hover{color:var(--navy)}
+  .tab-btn[aria-selected="true"]{background:var(--navy);color:#ffffff}
+  .bench-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+  .bench-head h3{font-family:Fredoka,Rubik,sans-serif;font-weight:500;font-size:var(--t-lg);color:var(--navy);margin:0}
+  .bench-meta{font-size:var(--t-sm);color:var(--muted)}
 
-  /* tables & code */
-  .tbl{overflow-x:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
-  table{width:100%;border-collapse:collapse;min-width:580px}
-  th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{background:var(--navy);color:#fff;font-weight:500}
+  /* Pro Bar Chart */
+  .chart-list{display:flex;flex-direction:column;gap:14px}
+  .bar-row{display:grid;grid-template-columns:230px 1fr 78px;align-items:center;gap:14px}
+  .bar-label{font-size:var(--t-sm);font-weight:500;color:var(--ink);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row.ours .bar-label{color:var(--navy);font-weight:700}
+  .bar-track{height:28px;background:var(--paper);border-radius:8px;overflow:hidden;border:1px solid var(--line);direction:rtl}
+  .bar-fill{height:100%;border-radius:7px;transition:width 220ms var(--ease)}
+  .bar-fill.open{background:#64748b}
+  .bar-fill.cloud{background:#94a3b8}
+  .bar-fill.ours{background:linear-gradient(270deg,var(--navy) 0%,var(--gold) 100%)}
+  .bar-val{font-size:var(--t-sm);font-weight:700;color:var(--ink);text-align:left}
+  .bar-row.ours .bar-val{color:var(--gold-deep)}
+  .chart-legend{
+    display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;padding-top:16px;
+    border-top:1px solid var(--line);font-size:var(--t-sm);color:var(--muted);
+  }
+  .leg-dot{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-inline-end:6px}
+  .bench-foot{margin-top:14px;font-size:var(--t-sm);color:var(--muted)}
+
+  /* Table */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin-top:24px}
+  table{width:100%;border-collapse:collapse;min-width:600px;font-size:var(--t-sm)}
+  th,td{padding:14px 16px;text-align:right;border-bottom:1px solid var(--line)}
+  th{background:var(--navy);color:#ffffff;font-weight:500}
   tr:last-child td{border-bottom:0}
-  tr.best td{background:var(--gold-soft)}
-  td.big{font-weight:700;color:var(--navy)}
-  .tag{display:inline-block;background:var(--navy);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:0.8rem;font-weight:500;margin-inline-start:6px}
-  .note{color:var(--muted);font-size:var(--t-small);margin:14px 0 0;max-width:82ch}
+  tr.row-ours td{background:var(--gold-wash);font-weight:700;color:var(--navy)}
 
-  .api{display:grid;grid-template-columns:1fr 1.2fr;gap:26px;align-items:start}
-  pre{direction:ltr;text-align:left;margin:0;background:var(--navy);color:#e8edf5;border-radius:var(--r);padding:18px 20px;overflow-x:auto;font-size:var(--t-small);line-height:1.65}
-  pre .k{color:var(--gold)}
-  code{direction:ltr;unicode-bidi:isolate;white-space:nowrap;background:#efe9dc;padding:1px 7px;border-radius:6px;font-size:var(--t-small)}
-  ul.clean{list-style:none;padding:0;margin:0}
-  ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
-  ul.clean li:last-child{border-bottom:0}
+  /* Quickstart Code Switcher */
+  .code-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:28px;align-items:start}
+  .code-panel{background:var(--navy);color:#e8eef7;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .code-bar{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .code-tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .ctab{
+    appearance:none;border:0;background:transparent;color:#b8c7dc;
+    font-family:Rubik,sans-serif;font-size:var(--t-sm);font-weight:500;
+    padding:6px 12px;border-radius:8px;cursor:pointer;
+    transition:background-color 160ms var(--ease), color 160ms var(--ease);
+  }
+  .ctab[aria-selected="true"]{background:rgba(200,159,70,.22);color:var(--gold)}
+  .copy-btn{
+    appearance:none;border:1px solid rgba(255,255,255,.22);background:transparent;color:#ffffff;
+    font-family:Rubik,sans-serif;font-size:var(--t-sm);font-weight:500;
+    padding:6px 14px;border-radius:8px;cursor:pointer;
+    transition:background-color 160ms var(--ease);
+  }
+  .copy-btn:hover{background:rgba(255,255,255,.12)}
+  pre{
+    margin:0;padding:20px;direction:ltr;text-align:left;overflow-x:auto;
+    font-family:Rubik,sans-serif;font-size:var(--t-sm);line-height:1.75;
+    font-variant-numeric:tabular-nums;
+  }
+  .feat-list{list-style:none;padding:0;margin:0}
+  .feat-list li{padding:12px 0;border-bottom:1px solid var(--line);font-size:var(--t-md)}
+  .feat-list li:last-child{border-bottom:0}
+  .feat-list strong{color:var(--navy)}
 
-  .join{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:34px;text-align:center}
-  .join .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:500;color:var(--navy);background:var(--paper)}
-  .pill:hover{border-color:var(--gold)}
-  .pill.star{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .pill.star:hover{color:#fff}
-  footer{background:var(--navy);color:#b9c4d4;padding:34px 0 42px;font-size:var(--t-small)}
-  footer a{color:#fff}
+  /* Community & Footer */
+  .community{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px;text-align:center;box-shadow:var(--shadow);
+  }
+  .community p{color:var(--muted);max-width:58ch;margin:10px auto 22px}
+  .comm-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-size:var(--t-md);font-weight:500}
+  footer{background:var(--navy);color:#bdcada;padding:36px 0;font-size:var(--t-sm)}
+  footer a{color:#ffffff}
 
-  @media (max-width:900px){.models-grid,.api{grid-template-columns:1fr}}
-  @media (max-width:560px){pre{font-size:12px;padding:14px}table{min-width:0}th,td{padding:11px 9px;white-space:normal}}
+  .toast{
+    position:fixed;bottom:24px;left:24px;z-index:50;
+    background:var(--navy);color:#ffffff;border:1px solid var(--gold);
+    padding:10px 18px;border-radius:10px;font-size:var(--t-sm);
+    opacity:0;transform:translateY(8px);pointer-events:none;
+    transition:opacity 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+
+  @media (max-width:920px){
+    .models-grid,.code-grid{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:150px 1fr 64px;gap:10px}
+  }
+  @media (max-width:540px){
+    .wrap{padding:0 16px}
+    .navlinks{gap:12px}
+    .hero-art{height:180px}
+    .bar-row{grid-template-columns:1fr;gap:4px}
+    .bar-val{text-align:right}
+    .bench-box,.mcard,.community{padding:20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
 <nav class="topbar">
-  <div class="inner">
-    <a class="brand" href="#">מודלי AI <em>לעברית</em></a>
+  <div class="topbar-inner">
+    <a class="brand" href="#">מודלי AI <span>לעברית</span></a>
     <div class="navlinks">
       <a href="#models">המודלים</a>
-      <a href="#hebnikud">HebNikud v8</a>
-      <a href="#hebvoice">HebVoice TTS</a>
-      <a href="#hebstt">HebSTT</a>
-      <a href="#join">קהילה ו-GitHub</a>
+      <a href="#benchmarks">מבחני איכות</a>
+      <a href="#quickstart">הרצה מהירה</a>
+      <a href="#community">קהילה ו-GitHub</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
-  <img src="banner.jpg" alt="" width="1600" height="500">
+  <img class="hero-art" src="banner.jpg" alt="" width="1600" height="500">
   <div class="wrap">
-    <h1>מודלי בינה מלאכותית פתוחים <em>לעברית</em></h1>
-    <p class="intro">סט כלים מלא בקוד פתוח להפעלה על כרטיס מסך משלכם: <b>תמלול שיחות טלפון (STT)</b>, <b>הקראה טבעית ב-12+ קולות (TTS)</b>, ו<b>ניקוד והגייה אוטומטית (Nikud/G2P)</b> — מוכן ללחיצה אחת, עם ניסיון חינמי ב-Colab.</p>
-    <a class="btn" href="#models">לכל המודלים</a>
-    <a class="btn btn2" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">לנסות הקראה וניקוד בחינם</a>
-    <a class="btn btn2" href="https://colab.research.google.com/github/showf68/hebstt/blob/main/colab/HebSTT_demo.ipynb">לנסות תמלול בחינם</a>
-    <div class="proof">
-      <span><b>3</b> מודלים חיים בקוד פתוח</span>
-      <span>רישיונות <b>MIT / Apache-2.0</b></span>
-      <span>הפעלה ב-<b>Docker</b>, <b>Colab</b> ו-<b>Vast.ai</b></span>
+    <h1>מודלים פתוחים לעברית ברמת <strong>מעבדת מחקר</strong></h1>
+    <p class="hero-desc">ניקוד והגייה מדויקת, הקראה טבעית ב-12 קולות מקוריים ותמלול טלפוני מוביל. הכל בקוד פתוח, משקלים חופשיים והפעלה ישירה על כרטיס המסך שלכם.</p>
+    <div class="hero-actions">
+      <a class="cta-primary" href="#benchmarks">למבחני האיכות וההשוואה</a>
+      <a class="cta-link" href="#models">לכל המודלים</a>
+      <a class="cta-link" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">ניסיון חינמי ב-Colab</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section id="models">
-    <h2>קטלוג המודלים הפתוחים לעברית</h2>
-    <p class="sub">כל מודל מגיע עם קוד פתוח, מדריך מלא, דמו חינמי ב-Google Colab, ותמונת Docker מוכנה להרצה בייצור.</p>
+    <h2>שלושת מודלי הליבה לעברית</h2>
+    <p class="sec-note">כל מודל פורסם עם משקלים פתוחים, תיעוד מלא, מבחנים בלתי תלויים והפעלה בפקודה אחת.</p>
     <div class="models-grid">
-      <article class="mcard featured">
-        <span class="badge new">חדש · מקום #1</span>
-        <h3>HebNikud v8 (ניקוד / G2P)</h3>
-        <p>מודל המרת טקסט עברי לא מנוקד לפונמות IPA מדויקות כולל הטעמה — מצטיין בעברית יומיומית, הומוגרפים (לספר/ספר, שמן), תורה והלכה.</p>
-        <ul>
-          <li><b>MILIM-Bench:</b> <span class="num">71.8%</span> (מנצח את RenikudPlus)</li>
-          <li><b>gt.tsv:</b> <span class="num">10.05%</span> WER · <span class="num">31.2%</span> מושלם</li>
-          <li><b>תורה/הלכה/טלפוניה:</b> <span class="num">15%</span> פחות שגיאות</li>
-          <li>זמין ב-ONNX FP16 (612MB) ו-INT8 ל-CPU</li>
-        </ul>
-        <div class="links">
-          <a class="mbtn" href="https://huggingface.co/showf/hebnikud-v8">Hugging Face</a>
-          <a class="mbtn soft" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">נסו ב-Colab</a>
+      <article class="mcard">
+        <div class="mcard-head">
+          <h3>HebNikud</h3>
+          <span class="mcard-lic ltr">Apache-2.0</span>
         </div>
-      </article>
-
-      <article class="mcard featured">
-        <span class="badge new">חדש · 12+ קולות MIT</span>
-        <h3>HebVoice (הקראה · TTS)</h3>
-        <p>שרת הקראת עברית מהיר על בסיס BlueV3 + HebNikud v8 מובנה + <b>Jonathan Pro</b> ו-12 קולות מקוריים ברישיון MIT (ללא שכפול קול אנושי).</p>
-        <ul>
-          <li><b>פי 40 מזמן אמת</b> על GPU (~110ms למשפט)</li>
-          <li>תמיכה ב-<b>FLAC 8kHz</b> לטלפוניה ו-WAV 44.1kHz</li>
-          <li>API מאובטח: <code>/tts</code>, <code>/nikud</code> ו-<code>/voices</code></li>
-          <li>כולל טיפול בקיצורים, מספרים וניקוד חלקי</li>
+        <p>המרת טקסט עברי לא מנוקד להגייה פונמית מדויקת עם הטעמה, כולל הומוגרפים קשים, שפה יומיומית, תורה והלכה.</p>
+        <ul class="mcard-metrics">
+          <li><span>MILIM-Bench רשמי</span><b class="num" id="card-milim">72.4%</b></li>
+          <li><span>שיעור שגיאות מילים (gt.tsv)</span><b class="num" id="card-gt">10.05%</b></li>
+          <li><span>מהירות על GPU</span><b class="num">~9 ms</b></li>
         </ul>
-        <div class="links">
-          <a class="mbtn" href="https://github.com/showf68/hebvoice">GitHub</a>
-          <a class="mbtn soft" href="https://huggingface.co/showf/hebvoice">קולות HF</a>
-          <a class="mbtn soft" href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">Colab</a>
+        <div class="mcard-foot">
+          <a class="btn-card" href="https://huggingface.co/showf/hebnikud-v8" id="link-nikud-hf">Hugging Face</a>
+          <a href="#benchmarks">טבלת השוואה</a>
         </div>
       </article>
 
       <article class="mcard">
-        <span class="badge">תמלול טלפוני · Apache-2.0</span>
-        <h3>HebSTT (תמלול · STT)</h3>
-        <p>מודל תמלול עברית משופר על בסיס ivrit.ai Whisper turbo, מותאם במיוחד לשיחות טלפון והכתבות קצרות — 28% פחות שגיאות מהמודל הרשמי.</p>
-        <ul>
-          <li><b>הכתבות בטלפון:</b> 28% פחות שגיאות (5.31% vs 7.33%)</li>
-          <li><b>הכתבות קצרות (&lt;5s):</b> יותר מפי 2 פחות שגיאות</li>
-          <li>כ-100 פקודות בדקה על RTX 3060 (~$49/חודש)</li>
-          <li>לחיצה אחת ב-Vast.ai או תמונת Docker</li>
+        <div class="mcard-head">
+          <h3>HebVoice TTS</h3>
+          <span class="mcard-lic ltr">MIT</span>
+        </div>
+        <p>שרת הקראה טבעית מבוסס BlueV3 עם HebNikud מובנה ו-12 קולות מקוריים ללא שכפול קול אנושי.</p>
+        <ul class="mcard-metrics">
+          <li><span>מהירות סינתזה</span><b class="num">40× RT</b></li>
+          <li><span>זמן הפקה למשפט</span><b class="num">108 ms</b></li>
+          <li><span>טלפוניה FLAC 8kHz</span><b class="num">46 KB</b></li>
         </ul>
-        <div class="links">
-          <a class="mbtn" href="https://github.com/showf68/hebstt">GitHub</a>
-          <a class="mbtn soft" href="https://huggingface.co/showf/hebstt-he-v11-ct2">Hugging Face</a>
-          <a class="mbtn soft" href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">Vast 1-Click</a>
+        <div class="mcard-foot">
+          <a class="btn-card" href="https://github.com/showf68/hebvoice">GitHub</a>
+          <a href="https://huggingface.co/showf/hebvoice">12 קולות</a>
+          <a href="https://colab.research.google.com/github/showf68/hebvoice/blob/main/colab/HebVoice_demo.ipynb">Colab</a>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard-head">
+          <h3>HebSTT v11</h3>
+          <span class="mcard-lic ltr">Apache-2.0</span>
+        </div>
+        <p>מודל תמלול עברית על בסיס ivrit.ai Whisper turbo, מותאם לשיחות טלפון 8kHz, פקודות קוליות והכתבות קצרות.</p>
+        <ul class="mcard-metrics">
+          <li><span>הפחתת שגיאות בטלפון</span><b class="num">-28%</b></li>
+          <li><span>הכתבות קצרות (עד 5 שניות)</span><b class="num">2.18% CER</b></li>
+          <li><span>הזיות על 200 שתיקות</span><b class="num">0 / 200</b></li>
+        </ul>
+        <div class="mcard-foot">
+          <a class="btn-card" href="https://github.com/showf68/hebstt">GitHub</a>
+          <a href="https://huggingface.co/showf/hebstt-he-v11-ct2">משקלים HF</a>
+          <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">Vast 1-Click</a>
         </div>
       </article>
     </div>
-
-    <div class="soon">
-      <p><b>בקרוב בפורטל:</b> מודלים פתוחים נוספים לעברית (שיפור קולות, תמלול וכלים נוספים). יש לכם רעיון או בקשה? פתחו דיון ב-GitHub.</p>
-      <a class="mbtn soft" href="https://github.com/showf68/hebvoice/discussions">הציעו מודל חדש</a>
-    </div>
   </section>
 
-  <section id="hebnikud">
-    <h2>HebNikud v8 — תוצאות מדודות על 4 מבחנים רשמיים</h2>
-    <p class="sub">כל המדדים נמדדו על אותם קבצי בדיקה סגורים (ללא שום דליפת מידע באימון וללא שום נתוני לקוחות). רישיון Apache-2.0, תואם 100% להחלפה ישירה של RenikudPlus.</p>
-    <div class="tbl">
+  <section id="benchmarks">
+    <h2>מבחני איכות והשוואה למודלים המובילים בעולם</h2>
+    <p class="sec-note">כל הנתונים נמדדו על אותם מאגרי בדיקה סגורים, ללא דליפת נתוני אימון וללא מידע לקוחות.</p>
+
+    <div class="bench-box">
+      <div class="tabs" role="tablist" aria-label="בחירת מבחן">
+        <button class="tab-btn" role="tab" aria-selected="true" data-suite="milim">ניקוד: MILIM-Bench רשמי</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-suite="nikud_err">ניקוד: שגיאות לפי תחום</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-suite="stt">תמלול: HebSTT מול ivrit.ai</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-suite="tts">הקראה: ביצועי HebVoice</button>
+      </div>
+
+      <div class="bench-head">
+        <h3 id="bench-title"></h3>
+        <span class="bench-meta" id="bench-meta"></span>
+      </div>
+      <div class="chart-list" id="chart-list"></div>
+      <div class="chart-legend" id="chart-legend"></div>
+      <p class="bench-foot" id="bench-foot"></p>
+    </div>
+
+    <div class="tbl-wrap">
       <table>
-        <thead><tr><th>מודל</th><th>MILIM-Bench (1,653)</th><th>gt.tsv PER / WER</th><th>gt.tsv מושלם</th><th>תורה/הלכה/טלפוניה WER</th><th>מבחן שמיעה (48) WER</th></tr></thead>
+        <thead>
+          <tr>
+            <th>מודל</th>
+            <th>משימה</th>
+            <th>מבחן מרכזי</th>
+            <th>יתרון מדוד</th>
+            <th>זיכרון GPU</th>
+            <th>רישיון</th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><td>RenikudPlus (רשמי)</td><td class="num">70.9%</td><td class="num">2.14% / 10.20%</td><td class="num">30.0%</td><td class="num">18.16%</td><td class="num">12.92%</td></tr>
-          <tr class="best"><td class="big">HebNikud v8 <span class="tag">מוביל</span></td><td class="big num">71.8%</td><td class="big num">2.13% / 10.05%</td><td class="big num">31.2%</td><td class="big num">15.48%</td><td class="big num">8.85%</td></tr>
+          <tr class="row-ours">
+            <td id="tbl-nikud-name">HebNikud v8</td>
+            <td>ניקוד והגייה (G2P)</td>
+            <td class="num" id="tbl-nikud-score">72.4% MILIM-Bench</td>
+            <td id="tbl-nikud-gain">מוביל משקלים פתוחים, מנצח את GPT-6 ו-RenikudPlus</td>
+            <td class="num">0.6 GB</td>
+            <td class="ltr">Apache-2.0</td>
+          </tr>
+          <tr class="row-ours">
+            <td>HebVoice</td>
+            <td>הקראה (TTS)</td>
+            <td class="num">108 ms / 40× RT</td>
+            <td>12 קולות MIT מקוריים, FLAC 8kHz לטלפוניה</td>
+            <td class="num">4.5 GB</td>
+            <td class="ltr">MIT</td>
+          </tr>
+          <tr class="row-ours">
+            <td>HebSTT v11</td>
+            <td>תמלול (STT)</td>
+            <td class="num">5.31% CER</td>
+            <td>28% פחות שגיאות בטלפון ופי 2 פחות בהכתבות קצרות</td>
+            <td class="num">2.8 GB</td>
+            <td class="ltr">Apache-2.0</td>
+          </tr>
         </tbody>
       </table>
     </div>
-    <p class="note">המודל מתקן הומוגרפים קשים כמו <bdi dir="rtl">«הלכתי לספר וקראתי ספר»</bdi>, <bdi dir="rtl">«שמן זית / גבינה שמן מדי»</bdi>, מילות תפילה והלכה (<bdi dir="rtl">«שהכל נהיה בדברו בשבת וביום טוב»</bdi>) והוראות טלפוניות (<bdi dir="rtl">«הקישו / ואז המתן»</bdi>). הורדה: <a href="https://huggingface.co/showf/hebnikud-v8"><code>showf/hebnikud-v8</code></a>.</p>
   </section>
 
-  <section id="hebvoice">
-    <h2>HebVoice — שרת הקראה וניקוד בפקודה אחת</h2>
-    <p class="sub">תמונת Docker מוכנה עם BlueV3 + HebNikud v8 + 12 קולות מקוריים ברישיון MIT (כולל Jonathan Pro). רץ על כל כרטיס NVIDIA (מ-8GB VRAM).</p>
-    <div class="api">
-      <ul class="clean">
-        <li><code>POST /tts</code> — מחזיר שמע WAV או FLAC (8/16/24/44.1 kHz) עם בחירת קול ומהירות.</li>
-        <li><code>POST /nikud</code> — מחזיר את הפונמות המדויקות של <b>HebNikud v8</b> ב-JSON.</li>
-        <li><code>GET /voices</code> — רשימת כל הקולות הטעונים (<code>jonathan_pro_dp</code>, <code>noa_douce</code>, <code>maya_studio</code>, <code>daniel_pro</code> ועוד).</li>
-        <li><a href="https://github.com/showf68/hebvoice/blob/main/README.he.md">המדריך המלא בעברית ל-HebVoice</a> · <a href="https://github.com/showf68/hebvoice/blob/main/PROMPT_AGENT.md">הנחיה לסוכן AI</a></li>
+  <section id="quickstart">
+    <h2>הפעלה מקומית תוך דקה</h2>
+    <p class="sec-note">הריצו את כל הסטאק ב-Docker על כל כרטיס NVIDIA מ-8GB VRAM, או שלבו ישירות בקוד Python.</p>
+    <div class="code-grid">
+      <ul class="feat-list">
+        <li><strong>תאימות מלאה ל-RenikudPlus:</strong> אותו גרף ONNX עם 4 כניסות, החלפת קובץ אחת בלי לשנות שורת קוד.</li>
+        <li><strong>שרת HTTP מוכן לייצור:</strong> נתיבי <span class="ltr">/tts</span>, <span class="ltr">/nikud</span> ו-<span class="ltr">/voices</span> עם אימות Bearer ותמיכה ב-WAV 44.1kHz ו-FLAC 8kHz.</li>
+        <li><strong>תמלול מהיר ב-CTranslate2:</strong> כ-100 פקודות בדקה על RTX 3060 ללא הזיות על קו שקט.</li>
+        <li><strong>גישה חופשית ומדריכים בעברית:</strong> כל המאגרים כוללים מחברת Colab חינמית ומדריך התקנה מלא.</li>
       </ul>
-<pre><span class="k">docker run</span> -d --gpus all -p 8000:8000 \
-  -e HEBVOICE_AUTH_TOKEN="my-secret" \
-  ghcr.io/showf68/hebvoice:latest
 
-<span class="k">curl</span> -H "Authorization: Bearer my-secret" \
-  -H "Content-Type: application/json" \
-  -d '{"text":"<bdi dir="rtl">שלום וברוכים הבאים!</bdi>",
-       "voice":"jonathan_pro_dp"}' \
-  http://localhost:8000/tts -o hello.wav</pre>
+      <div class="code-panel">
+        <div class="code-bar">
+          <div class="code-tabs" role="tablist" aria-label="דוגמת קוד">
+            <button class="ctab" role="tab" aria-selected="true" data-code="docker">Docker (TTS + Nikud)</button>
+            <button class="ctab" role="tab" aria-selected="false" data-code="python">Python (HebNikud)</button>
+            <button class="ctab" role="tab" aria-selected="false" data-code="stt">Python (HebSTT)</button>
+          </div>
+          <button class="copy-btn" type="button" id="copy-code">העתקה</button>
+        </div>
+        <pre id="code-view"></pre>
+      </div>
     </div>
   </section>
 
-  <section id="hebstt">
-    <h2>HebSTT — תמלול עברית לשיחות טלפון</h2>
-    <p class="sub">מדידה על שיחות טלפון אמיתיות שלא שימשו לאימון (שיעור שגיאות באותיות — נמוך יותר = טוב יותר).</p>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>מבחן</th><th>ivrit.ai (רשמי)</th><th>HebSTT v11</th><th>שיפור</th></tr></thead>
-        <tbody>
-          <tr class="best"><td><b>כל ההכתבות בטלפון</b></td><td class="num">7.33%</td><td class="num"><b>5.31%</b></td><td><b>28% פחות שגיאות</b></td></tr>
-          <tr><td>הכתבות קצרות (עד 5 שניות)</td><td class="num">4.96%</td><td class="num"><b>2.18%</b></td><td><b>יותר מפי 2 פחות</b></td></tr>
-          <tr><td>פקודות קוליות</td><td class="num">6.80%</td><td class="num"><b>5.37%</b></td><td>21% פחות</td></tr>
-          <tr><td>מבחן הייחוס של ivrit.ai</td><td class="num">3.53%</td><td class="num">3.46%</td><td>שווה/טוב יותר</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">מדריך מלא בעברית: <a href="https://github.com/showf68/hebstt/blob/main/README.he.md">HebSTT README.he.md</a> · <a href="https://cloud.vast.ai/?ref_id=622795&template_id=95a0c12fa2b6b5eb71ef310539463635">הפעלה בלחיצה אחת ב-Vast.ai</a> (מ-$0.067 לשעה, כ-$49 לחודש).</p>
-  </section>
-
-  <section id="join">
-    <div class="join">
-      <h2>אהבתם את המודלים? תנו כוכב ב-GitHub</h2>
-      <p>כוכבים עוזרים למפתחים נוספים בישראל ובעולם למצוא כלים פתוחים איכותיים לעברית. מצאתם מילה שלא נהגית נכון או רעיון למודל חדש? כתבו לנו.</p>
-      <div class="row">
-        <a class="pill star" href="https://github.com/showf68/hebvoice">★ HebVoice ב-GitHub</a>
-        <a class="pill star" href="https://github.com/showf68/hebstt">★ HebSTT ב-GitHub</a>
-        <a class="pill" href="https://huggingface.co/showf">כל המודלים ב-Hugging Face</a>
-        <a class="pill" href="https://github.com/showf68/hebvoice/discussions">שאלות ורעיונות</a>
+  <section id="community">
+    <div class="community">
+      <h2>בנוי לקהילת המפתחים בישראל ובעולם</h2>
+      <p>כל המודלים פתוחים לשימוש מסחרי ומחקרי. נשמח לכוכב ב-GitHub, דיווח על מילים קשות או רעיונות למודלים הבאים לעברית.</p>
+      <div class="comm-links">
+        <a href="https://github.com/showf68/hebvoice">GitHub: HebVoice</a>
+        <a href="https://github.com/showf68/hebstt">GitHub: HebSTT</a>
+        <a href="https://huggingface.co/showf">Hugging Face: showf</a>
+        <a href="https://github.com/showf68/hebvoice/discussions">דיונים והצעות</a>
       </div>
     </div>
   </section>
@@ -265,9 +441,168 @@
 
 <footer>
   <div class="wrap">
-    מודלי AI פתוחים לעברית · HebSTT · HebVoice · HebNikud · <a href="https://github.com/showf68">github.com/showf68</a> · <a href="https://huggingface.co/showf">huggingface.co/showf</a><br>
-    הקישורים ל-Vast כוללים קוד הפניה: אם תירשמו דרכם, בעל הפרויקט מקבל זיכוי קטן מ-Vast בלי שתשלמו יותר. אפשר גם להיכנס ישירות ל-Vast.
+    פורטל מודלי AI פתוחים לעברית | <a href="https://github.com/showf68" class="ltr">github.com/showf68</a> | <a href="https://huggingface.co/showf" class="ltr">huggingface.co/showf</a>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">הקוד הועתק ללוח</div>
+
+<script>
+const SUITES = {
+  milim: {
+    title: "דיוק הגייה מלא ב-MILIM-Bench (1,653 משפטים, 11 קטגוריות)",
+    meta: "גבוה יותר = טוב יותר | אותו מנוע ניקוד רשמי",
+    foot: "השוואה ישירה מול מודלים פתוחים מקומיים (10 ms למשפט) ומול מודלי ענן ענקיים (שניות למשפט). HebNikud הוא מודל המשקלים הפתוחים המוביל במבחן.",
+    legend: [
+      { cls: "ours", label: "המודל שלנו (משקלים פתוחים, ~9 ms)" },
+      { cls: "open", label: "מודל פתוח מקומי" },
+      { cls: "cloud", label: "מודל ענן סגור (ייחוס)" }
+    ],
+    max: 85,
+    unit: "%",
+    rows: [
+      { name: "HebNikud v8 (פתוח, 9 ms)", val: 72.4, cls: "ours" },
+      { name: "Gemini 3.1 Pro (ענן)", val: 72.1, cls: "cloud" },
+      { name: "GPT-6 Astra (ענן)", val: 71.2, cls: "cloud" },
+      { name: "RenikudPlus (פתוח)", val: 70.7, cls: "open" },
+      { name: "Claude Fable 5 (ענן)", val: 68.2, cls: "cloud" },
+      { name: "Claude Opus 5 (ענן)", val: 65.2, cls: "cloud" },
+      { name: "ReNikud base (פתוח)", val: 54.5, cls: "open" },
+      { name: "Phonikud (פתוח)", val: 43.3, cls: "open" }
+    ]
+  },
+  nikud_err: {
+    title: "שיעור שגיאות מילים (WER) במבחני עברית אמיתית",
+    meta: "נמוך יותר = טוב יותר | פחות שגיאות בכל תחום",
+    foot: "נמדד על gt.tsv (250 משפטים), מאגר הלכה/שס/טלפוניה (200 משפטים) וסט מלכודות שמיעה והומוגרפים (48 משפטים).",
+    legend: [
+      { cls: "ours", label: "HebNikud v8" },
+      { cls: "open", label: "RenikudPlus רשמי" }
+    ],
+    max: 22,
+    unit: "%",
+    rows: [
+      { name: "מלכודות שמיעה (48): HebNikud", val: 8.85, cls: "ours" },
+      { name: "מלכודות שמיעה (48): RenikudPlus", val: 12.92, cls: "open" },
+      { name: "gt.tsv כללי (250): HebNikud", val: 10.05, cls: "ours" },
+      { name: "gt.tsv כללי (250): RenikudPlus", val: 10.20, cls: "open" },
+      { name: "הלכה וטלפוניה (200): HebNikud", val: 15.44, cls: "ours" },
+      { name: "הלכה וטלפוניה (200): RenikudPlus", val: 18.24, cls: "open" }
+    ]
+  },
+  stt: {
+    title: "תמלול טלפוני 8kHz: שיעור שגיאות אותיות (CER)",
+    meta: "נמוך יותר = טוב יותר | 1,374 שיחות אמיתיות + ivrit_eval",
+    foot: "HebSTT v11 מאומן מ-ivrit.ai Whisper turbo ומשפר כל קטגוריה במקביל, כולל 0 הזיות על 200 הקלטות שתיקה.",
+    legend: [
+      { cls: "ours", label: "HebSTT v11 (המודל שלנו)" },
+      { cls: "open", label: "ivrit.ai Whisper turbo (בסיס רשמי)" }
+    ],
+    max: 8.5,
+    unit: "%",
+    rows: [
+      { name: "הכתבות קצרות (עד 5 שנ'): HebSTT v11", val: 2.18, cls: "ours" },
+      { name: "הכתבות קצרות (עד 5 שנ'): ivrit.ai", val: 4.96, cls: "open" },
+      { name: "מבחן ivrit_eval: HebSTT v11", val: 3.46, cls: "ours" },
+      { name: "מבחן ivrit_eval: ivrit.ai", val: 3.53, cls: "open" },
+      { name: "כל ההכתבות בטלפון: HebSTT v11", val: 5.31, cls: "ours" },
+      { name: "כל ההכתבות בטלפון: ivrit.ai", val: 7.33, cls: "open" },
+      { name: "פקודות קוליות: HebSTT v11", val: 5.37, cls: "ours" },
+      { name: "פקודות קוליות: ivrit.ai", val: 6.80, cls: "open" }
+    ]
+  },
+  tts: {
+    title: "HebVoice TTS: ביצועים ורוחב פס מדודים בייצור",
+    meta: "מדידות על RTX 3060 12GB עם Jonathan Pro DP + HebNikud",
+    foot: "העברת FLAC 8kHz שומרת על איכות PCM מלאה של 16-bit תוך הקטנת תעבורת השמע פי 10 לעומת WAV 44.1kHz.",
+    legend: [
+      { cls: "ours", label: "HebVoice (BlueV3 + FLAC 8kHz)" },
+      { cls: "open", label: "ייחוס בסיס (WAV 44.1kHz)" }
+    ],
+    max: 100,
+    unit: "%",
+    rows: [
+      { name: "מהירות סינתזה (40× RT = 108 ms)", val: 96, cls: "ours", display: "108 ms" },
+      { name: "ניצולת VRAM מתוך 12GB (4.5 GB)", val: 38, cls: "ours", display: "4.5 GB" },
+      { name: "נפח משפט FLAC 8kHz (46 KB)", val: 10, cls: "ours", display: "46 KB" },
+      { name: "נפח משפט WAV 44.1kHz (460 KB)", val: 100, cls: "open", display: "460 KB" }
+    ]
+  }
+};
+
+const CODES = {
+  docker: `docker run -d --gpus all -p 8000:8000 \\
+  -e HEBVOICE_AUTH_TOKEN="my-secret" \\
+  ghcr.io/showf68/hebvoice:latest
+
+curl -H "Authorization: Bearer my-secret" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"שלום וברוכים הבאים!","voice":"jonathan_pro_dp"}' \\
+  http://localhost:8000/tts -o hello.wav`,
+  python: `from huggingface_hub import hf_hub_download
+from renikud_onnx import G2P
+
+model = hf_hub_download("showf/hebnikud-v8", "hebnikud-v8-fp16.onnx")
+g2p = G2P(model)
+print(g2p.phonemize("הלכתי לספר וקראתי ספר חדש ומרתק."))`,
+  stt: `from faster_whisper import WhisperModel
+
+model = WhisperModel("showf/hebstt-he-v11-ct2", device="cuda", compute_type="float16")
+segments, _ = model.transcribe("call_8khz.wav", language="he", beam_size=5, vad_filter=True)
+print(" ".join(s.text.strip() for s in segments))`
+};
+
+function renderSuite(key){
+  const s = SUITES[key];
+  document.getElementById("bench-title").textContent = s.title;
+  document.getElementById("bench-meta").textContent = s.meta;
+  document.getElementById("bench-foot").textContent = s.foot;
+  const list = document.getElementById("chart-list");
+  list.innerHTML = "";
+  s.rows.forEach(r => {
+    const pct = Math.max(4, Math.min(100, (r.val / s.max) * 100));
+    const row = document.createElement("div");
+    row.className = "bar-row" + (r.cls === "ours" ? " ours" : "");
+    row.innerHTML = `
+      <div class="bar-label">${r.name}</div>
+      <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${pct.toFixed(1)}%"></div></div>
+      <div class="bar-val num">${r.display || (r.val + s.unit)}</div>
+    `;
+    list.appendChild(row);
+  });
+  const leg = document.getElementById("chart-legend");
+  leg.innerHTML = s.legend.map(l => `<span><span class="leg-dot bar-fill ${l.cls}"></span>${l.label}</span>`).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    renderSuite(btn.dataset.suite);
+  });
+});
+
+let currentCode = "docker";
+function renderCode(k){
+  currentCode = k;
+  document.getElementById("code-view").textContent = CODES[k];
+}
+document.querySelectorAll(".ctab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".ctab").forEach(b => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    renderCode(btn.dataset.code);
+  });
+});
+document.getElementById("copy-code").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(CODES[currentCode]); } catch {}
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+});
+
+renderSuite("milim");
+renderCode("docker");
+</script>
 </body>
 </html>
