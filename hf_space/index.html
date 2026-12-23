@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מודלי AI פתוחים לעברית | HebNikud, HebVoice, HebSTT</title>
-<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מובילה (HebNikud), הקראה טבעית ב-12 קולות MIT (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
+<meta name="description" content="חבילת מודלים פתוחים לעברית על GPU משלכם: ניקוד והגייה מובילה (HebNikud), הקראה טבעית על בסיס BlueTTS של מקסים מליכוב (HebVoice) ותמלול טלפוני מדויק (HebSTT).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -268,7 +268,7 @@
   <img class="hero-art" src="banner.jpg" alt="" width="1600" height="500">
   <div class="wrap">
     <h1>מודלים פתוחים לעברית ברמת <strong>מעבדת מחקר</strong></h1>
-    <p class="hero-desc">ניקוד והגייה מדויקת, הקראה טבעית ב-12 קולות מקוריים ותמלול טלפוני מוביל. הכל בקוד פתוח, משקלים חופשיים והפעלה ישירה על כרטיס המסך שלכם.</p>
+    <p class="hero-desc">ניקוד והגייה מדויקת, הקראה טבעית על בסיס BlueTTS של מקסים מליכוב ותמלול טלפוני מוביל. הכל בקוד פתוח, משקלים חופשיים והפעלה ישירה על כרטיס המסך שלכם.</p>
     <div class="hero-actions">
       <a class="cta-primary" href="#benchmarks">למבחני האיכות וההשוואה</a>
       <a class="cta-link" href="#models">לכל המודלים</a>
@@ -304,7 +304,7 @@
           <h3>HebVoice TTS</h3>
           <span class="mcard-lic ltr">MIT</span>
         </div>
-        <p>שרת הקראה טבעית מבוסס BlueV3 עם HebNikud מובנה ו-12 קולות מקוריים ללא שכפול קול אנושי.</p>
+        <p><b>הדיבור עצמו הוא <a href="https://github.com/maxmelichov/BlueTTS" class="ltr">BlueTTS</a>, מאת מקסים מליכוב.</b> HebVoice אורז אותו כשרת מוכן לטלפוניה, עם HebNikud ו-12 תמהילים של הקולות המובנים שלו.</p>
         <ul class="mcard-metrics">
           <li><span>מהירות סינתזה</span><b class="num">40× RT</b></li>
           <li><span>זמן הפקה למשפט</span><b class="num">108 ms</b></li>
@@ -383,7 +383,7 @@
             <td>HebVoice</td>
             <td>הקראה (TTS)</td>
             <td class="num">108 ms / 40× RT</td>
-            <td>12 קולות MIT מקוריים, FLAC 8kHz לטלפוניה</td>
+            <td>מבוסס על <a href="https://github.com/maxmelichov/BlueTTS" class="ltr">BlueTTS</a> של מקסים מליכוב, 12 תמהילי קולות, FLAC 8kHz לטלפוניה</td>
             <td class="num">4.5 GB</td>
             <td class="ltr">MIT</td>
           </tr>
@@ -442,6 +442,7 @@
 <footer>
   <div class="wrap">
     פורטל מודלי AI פתוחים לעברית | <a href="https://github.com/showf68" class="ltr">github.com/showf68</a> | <a href="https://huggingface.co/showf" class="ltr">huggingface.co/showf</a>
+    <br>קרדיט: מודל הדיבור <a href="https://github.com/maxmelichov/BlueTTS" class="ltr">BlueTTS</a> ומודל הבסיס לניקוד <a href="https://huggingface.co/notmax123/RenikudPlus" class="ltr">RenikudPlus</a> נוצרו על ידי <a href="https://github.com/maxmelichov">מקסים מליכוב</a>. הקולות המובנים מבוססים על דוברים ממאגר <a href="https://www.openslr.org/141/" class="ltr">LibriTTS-R</a> (CC BY 4.0).
   </div>
 </footer>
 
